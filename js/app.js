@@ -6,6 +6,7 @@ import { resolveKinship, invertChain, simplifyChain, getDeadEndTokens, TOKENS, g
 import { parseGedcom, getStepDirection } from './engine/gedcom-parser.js';
 import { getDictionary, languagesRegistry, languageCategories, getLanguageMeta, enabledLanguageCodes, isLanguageEnabled } from './i18n/index.js';
 import { escapeHtml } from './utils/html.js';
+import { applyUiTranslations } from './i18n/ui/index.js';
 
 // Jazyky, kde starší/mladší sourozenec mění samotné slovo (兄/弟, 형/동생, anh/em…).
 // V ostatních jazycích se tlačítka sloučí do obecného Bratr / Sestra.
@@ -1108,6 +1109,7 @@ class FamilyCalcApp {
   }
 
   updateLanguage() {
+    applyUiTranslations(this.currentLang);
     const dict = getDictionary(this.currentLang);
     this.appTitle.textContent = dict.labels.appTitle;
     this.appSubtitle.textContent = dict.labels.subtitle;

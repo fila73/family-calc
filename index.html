@@ -32,14 +32,14 @@
         <h1 class="app-title" id="appTitle">Rodinná kalkulačka</h1>
         <div class="header-controls">
           <!-- Language Selector Trigger Button -->
-          <button class="lang-trigger-btn" id="openLangModalBtn" type="button" title="Vybrat jazyk" aria-label="Vybrat jazyk">
+          <button class="lang-trigger-btn" id="openLangModalBtn" type="button" title="Vybrat jazyk" aria-label="Vybrat jazyk" data-i18n-attr="title:header.langPick;aria-label:header.langPick">
             <span class="lang-trigger-flag" id="langTriggerFlag">🇨🇿</span>
             <span class="lang-trigger-code" id="langTriggerCode">CS</span>
             <span class="lang-trigger-arrow">▾</span>
           </button>
 
           <!-- Hamburger Menu Button -->
-          <button class="icon-action-btn hamburger-btn" id="openMenuBtn" type="button" title="Menu aplikace a nástroje" aria-label="Menu aplikace">
+          <button class="icon-action-btn hamburger-btn" id="openMenuBtn" type="button" title="Menu aplikace a nástroje" aria-label="Menu aplikace" data-i18n-attr="title:header.menuTitle;aria-label:header.menuAria">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="3" y1="12" x2="21" y2="12"></line>
               <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -60,7 +60,7 @@
         </svg>
         <span id="probandLabelText">Moje pohlaví</span>
       </span>
-      <div class="gender-toggle" role="group" aria-label="Výběr pohlaví výchozí osoby">
+      <div class="gender-toggle" role="group" aria-label="Výběr pohlaví výchozí osoby" data-i18n-attr="aria-label:proband.genderGroup">
         <button class="gender-btn active" id="genderBtnMale" type="button">Muž ♂</button>
         <button class="gender-btn" id="genderBtnFemale" type="button">Žena ♀</button>
       </div>
@@ -83,13 +83,13 @@
 
           <!-- 3 ikony (repro, share, strom) umístěné vertikálně nad sebou -->
           <div class="result-actions-vertical" id="resultActions">
-            <button class="result-action-btn" id="ttsBtn" type="button" title="Přečíst nahlas (TTS)" aria-label="Přečíst nahlas">
+            <button class="result-action-btn" id="ttsBtn" type="button" title="Přečíst nahlas (TTS)" aria-label="Přečíst nahlas" data-i18n-attr="title:result.ttsTitle;aria-label:result.ttsAria">
               <span class="action-icon">🔊</span>
             </button>
-            <button class="result-action-btn" id="shareBtn" type="button" title="Sdílet výsledek" aria-label="Sdílet výsledek">
+            <button class="result-action-btn" id="shareBtn" type="button" title="Sdílet výsledek" aria-label="Sdílet výsledek" data-i18n-attr="title:result.share;aria-label:result.share">
               <span class="action-icon">↗</span>
             </button>
-            <button class="result-action-btn" id="openTreeBtn" type="button" title="Vizuální minirodokmen" aria-label="Vizuální minirodokmen">
+            <button class="result-action-btn" id="openTreeBtn" type="button" title="Vizuální minirodokmen" aria-label="Vizuální minirodokmen" data-i18n-attr="title:result.tree;aria-label:result.tree">
               <span class="action-icon">🌳</span>
             </button>
           </div>
@@ -110,13 +110,13 @@
         <div class="shorten-notice-banner" id="shortenNoticeBanner" style="display: none;" role="status" aria-live="polite">
           <div class="shorten-notice-top">
             <span class="shorten-notice-text" id="shortenNoticeText">✂️ Cesta byla zjednodušena na vlastní vztah.</span>
-            <button class="shorten-notice-close" id="shortenCloseBtn" type="button" aria-label="Zavřít upozornění" title="Zavřít">&times;</button>
+            <button class="shorten-notice-close" id="shortenCloseBtn" type="button" aria-label="Zavřít upozornění" title="Zavřít" data-i18n-attr="aria-label:shorten.closeAria;title:common.close">&times;</button>
           </div>
           <div class="shorten-notice-actions">
-            <button class="shorten-action-btn shorten-btn-step" id="shortenSwitchStepBtn" type="button">
+            <button class="shorten-action-btn shorten-btn-step" id="shortenSwitchStepBtn" type="button" data-i18n="shorten.switchStep">
               🔀 Je to nevlastní vztah
             </button>
-            <button class="shorten-action-btn shorten-btn-mute" id="shortenMuteBtn" type="button">
+            <button class="shorten-action-btn shorten-btn-mute" id="shortenMuteBtn" type="button" data-i18n="shorten.mute">
               🔕 Už nezobrazovat
             </button>
           </div>
@@ -125,31 +125,31 @@
     </section>
 
     <!-- Modifiers Bar (Shift / Nevlastní, Křestní & Preference Vlastní/Nevlastní) -->
-    <div class="modifiers-bar" id="modifiersBar" role="toolbar" aria-label="Modifikátory vztahů">
-      <button class="mod-btn" id="btnModStep" type="button" aria-label="Nevlastní příbuzenství (Shift)" title="Přepnout další klávesu na nevlastní vztah (macecha, otčím, pastorek, polobratr)">
+    <div class="modifiers-bar" id="modifiersBar" role="toolbar" aria-label="Modifikátory vztahů" data-i18n-attr="aria-label:mod.barAria">
+      <button class="mod-btn" id="btnModStep" type="button" aria-label="Nevlastní příbuzenství (Shift)" title="Přepnout další klávesu na nevlastní vztah (macecha, otčím, pastorek, polobratr)" data-i18n-attr="aria-label:mod.stepAria;title:mod.stepTitle">
         <span class="mod-icon">⇧</span> <span id="labelModStep">Nevlastní</span>
       </button>
-      <button class="mod-btn" id="btnModGod" type="button" aria-label="Křestní příbuzenství" title="Přepnout další klávesu na křestní vztah (kmotr, kmotra, kmotřenec)">
+      <button class="mod-btn" id="btnModGod" type="button" aria-label="Křestní příbuzenství" title="Přepnout další klávesu na křestní vztah (kmotr, kmotra, kmotřenec)" data-i18n-attr="aria-label:mod.godAria;title:mod.godTitle">
         <span class="mod-icon">✝</span> <span id="labelModGod">Křestní</span>
       </button>
-      <button class="mod-btn mod-pref-btn" id="btnPreferMode" type="button" aria-label="Preference nejednoznačných vazeb (Vlastní / Nevlastní)" title="Jak vyhodnocovat nepřímé vazby (okliky): Vlastní (zkracovat) vs. Nevlastní (nezkracovat)">
+      <button class="mod-btn mod-pref-btn" id="btnPreferMode" type="button" aria-label="Preference nejednoznačných vazeb (Vlastní / Nevlastní)" title="Jak vyhodnocovat nepřímé vazby (okliky): Vlastní (zkracovat) vs. Nevlastní (nezkracovat)" data-i18n-attr="aria-label:mod.preferAria;title:mod.preferTitle">
         <span class="mod-icon" id="iconPreferMode">🔗</span> <span id="labelPreferMode">Vlastní</span>
       </button>
     </div>
 
     <!-- Keypad Grid (Ergonomic 4x4 Mobile Calculator Layout) -->
-    <section class="keypad" id="keypad" aria-label="Klávesnice rodinných vztahů">
+    <section class="keypad" id="keypad" aria-label="Klávesnice rodinných vztahů" data-i18n-attr="aria-label:keypad.aria">
       <!-- Row 1: Manžel | Manželka | Clear (C) | Backspace -->
-      <button class="key" id="keyHusband" type="button" aria-label="Manžel">
+      <button class="key" id="keyHusband" type="button" aria-label="Manžel" data-i18n-attr="aria-label:keypad.husband">
         Manžel
       </button>
-      <button class="key" id="keyWife" type="button" aria-label="Manželka">
+      <button class="key" id="keyWife" type="button" aria-label="Manželka" data-i18n-attr="aria-label:keypad.wife">
         Manželka
       </button>
-      <button class="key key-clear" id="keyClear" type="button" aria-label="Vymazat vše">
+      <button class="key key-clear" id="keyClear" type="button" aria-label="Vymazat vše" data-i18n-attr="aria-label:keypad.clear">
         C
       </button>
-      <button class="key key-backspace" id="keyBackspace" type="button" aria-label="Smazat poslední krok">
+      <button class="key key-backspace" id="keyBackspace" type="button" aria-label="Smazat poslední krok" data-i18n-attr="aria-label:keypad.backspace">
         <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
           <line x1="18" y1="9" x2="12" y2="15"></line>
@@ -158,16 +158,16 @@
       </button>
 
       <!-- Row 2: Otec | Matka | Syn | Dcera -->
-      <button class="key" id="keyFather" type="button" aria-label="Otec">
+      <button class="key" id="keyFather" type="button" aria-label="Otec" data-i18n-attr="aria-label:keypad.father">
         Otec
       </button>
-      <button class="key" id="keyMother" type="button" aria-label="Matka">
+      <button class="key" id="keyMother" type="button" aria-label="Matka" data-i18n-attr="aria-label:keypad.mother">
         Matka
       </button>
-      <button class="key" id="keySon" type="button" aria-label="Syn">
+      <button class="key" id="keySon" type="button" aria-label="Syn" data-i18n-attr="aria-label:keypad.son">
         Syn
       </button>
-      <button class="key" id="keyDaughter" type="button" aria-label="Dcera">
+      <button class="key" id="keyDaughter" type="button" aria-label="Dcera" data-i18n-attr="aria-label:keypad.daughter">
         Dcera
       </button>
 
@@ -175,21 +175,21 @@
       <button class="key" id="keyBrotherOld" type="button" aria-label="Bratr starší">
         Bratr<span class="key-subtext">starší</span>
       </button>
-      <button class="key" id="keyBrotherYoung" type="button" aria-label="Bratr mladší">
+      <button class="key" id="keyBrotherYoung" type="button" aria-label="Bratr mladší" data-i18n-attr="aria-label:keypad.brotherYounger">
         Bratr<span class="key-subtext">mladší</span>
       </button>
       <button class="key" id="keySisterOld" type="button" aria-label="Sestra starší">
         Sestra<span class="key-subtext">starší</span>
       </button>
-      <button class="key" id="keySisterYoung" type="button" aria-label="Sestra mladší">
+      <button class="key" id="keySisterYoung" type="button" aria-label="Sestra mladší" data-i18n-attr="aria-label:keypad.sisterYounger">
         Sestra<span class="key-subtext">mladší</span>
       </button>
 
       <!-- Row 4: Vzájemný vztah [span 2] | = Spočítat [span 2] -->
-      <button class="key key-mutual" id="keyMutual" type="button" aria-label="Vzájemný vztah - jak mi říká on?">
+      <button class="key key-mutual" id="keyMutual" type="button" aria-label="Vzájemný vztah - jak mi říká on?" data-i18n-attr="aria-label:keypad.mutual">
         Vzájemný vztah
       </button>
-      <button class="key key-equals" id="keyEquals" type="button" aria-label="Spočítat výsledek">
+      <button class="key key-equals" id="keyEquals" type="button" aria-label="Spočítat výsledek" data-i18n-attr="aria-label:keypad.equals">
         =
       </button>
     </section>
@@ -197,15 +197,15 @@
     <!-- Language Selection Drawer Modal -->
     <div class="modal-overlay" id="langModal" role="dialog" aria-modal="true" aria-labelledby="langModalTitle">
       <div class="modal-header">
-        <h2 id="langModalTitle">Zvolit jazyk / Language</h2>
-        <button class="modal-close-btn" id="closeLangModalBtn" aria-label="Zavřít výběr jazyka">&times;</button>
+        <h2 id="langModalTitle" data-i18n="langModal.title">Zvolit jazyk / Language</h2>
+        <button class="modal-close-btn" id="closeLangModalBtn" aria-label="Zavřít výběr jazyka" data-i18n-attr="aria-label:langModal.closeAria">&times;</button>
       </div>
       <div class="modal-search-box">
-        <input type="search" class="modal-search-input" id="langSearchInput" placeholder="Hledat jazyk (např. pol, jap, deutsch, viet...)" autocomplete="off">
+        <input type="search" class="modal-search-input" id="langSearchInput" placeholder="Hledat jazyk (např. pol, jap, deutsch, viet...)" autocomplete="off" data-i18n-attr="placeholder:langModal.searchPlaceholder">
       </div>
       <!-- Recent Languages Row -->
       <div class="recent-langs-section" id="recentLangsSection">
-        <div class="recent-langs-title" id="recentLangsTitle">Nedávno použité</div>
+        <div class="recent-langs-title" id="recentLangsTitle" data-i18n="langModal.recent">Nedávno použité</div>
         <div class="recent-langs-row" id="recentLangsRow"></div>
       </div>
       <!-- Categorized Language Groups List -->
@@ -215,11 +215,11 @@
     <!-- Dictionary Drawer Modal -->
     <div class="modal-overlay" id="dictModal" role="dialog" aria-modal="true" aria-labelledby="dictModalTitle">
       <div class="modal-header">
-        <h2 id="dictModalTitle">Slovník rodinných vztahů</h2>
-        <button class="modal-close-btn" id="closeDictBtn" aria-label="Zavřít slovník">&times;</button>
+        <h2 id="dictModalTitle" data-i18n="dictModal.title">Slovník rodinných vztahů</h2>
+        <button class="modal-close-btn" id="closeDictBtn" aria-label="Zavřít slovník" data-i18n-attr="aria-label:dictModal.closeAria">&times;</button>
       </div>
       <div class="modal-search-box">
-        <input type="search" class="modal-search-input" id="dictSearchInput" placeholder="Hledat výraz (např. ujec, deveř, tchán, švagr...)" autocomplete="off">
+        <input type="search" class="modal-search-input" id="dictSearchInput" placeholder="Hledat výraz (např. ujec, deveř, tchán, švagr...)" autocomplete="off" data-i18n-attr="placeholder:dictModal.searchPlaceholder">
       </div>
       <div class="modal-list" id="dictList"></div>
     </div>
@@ -227,8 +227,8 @@
     <!-- Visual Tree Modal -->
     <div class="modal-overlay" id="treeModal" role="dialog" aria-modal="true" aria-labelledby="treeModalTitle">
       <div class="modal-header">
-        <h2 id="treeModalTitle">Vizuální minirodokmen 🌳</h2>
-        <button class="modal-close-btn" id="closeTreeModalBtn" aria-label="Zavřít minirodokmen">&times;</button>
+        <h2 id="treeModalTitle" data-i18n="treeModal.title">Vizuální minirodokmen 🌳</h2>
+        <button class="modal-close-btn" id="closeTreeModalBtn" aria-label="Zavřít minirodokmen" data-i18n-attr="aria-label:treeModal.closeAria">&times;</button>
       </div>
       <div class="tree-modal-body">
         <div class="tree-canvas-container" id="treeCanvasContainer"></div>
@@ -238,8 +238,8 @@
     <!-- Quiz Modal -->
     <div class="modal-overlay" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizModalTitle">
       <div class="modal-header">
-        <h2 id="quizModalTitle">Kvíz rodinných vztahů 🎓</h2>
-        <button class="modal-close-btn" id="closeQuizModalBtn" aria-label="Zavřít kvíz">&times;</button>
+        <h2 id="quizModalTitle" data-i18n="quizModal.title">Kvíz rodinných vztahů 🎓</h2>
+        <button class="modal-close-btn" id="closeQuizModalBtn" aria-label="Zavřít kvíz" data-i18n-attr="aria-label:quizModal.closeAria">&times;</button>
       </div>
       <div class="quiz-container" id="quizContainer">
         <div class="quiz-score-bar">
@@ -252,19 +252,19 @@
           <div class="quiz-options-grid" id="quizOptionsGrid"></div>
           <div class="quiz-feedback" id="quizFeedback"></div>
         </div>
-        <button class="quiz-next-btn" id="quizNextBtn" type="button">Další otázka ➔</button>
+        <button class="quiz-next-btn" id="quizNextBtn" type="button" data-i18n="quizModal.next">Další otázka ➔</button>
       </div>
     </div>
 
     <!-- History Modal -->
     <div class="modal-overlay" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
       <div class="modal-header">
-        <h2 id="historyModalTitle">Historie výpočtů 🕒</h2>
-        <button class="modal-close-btn" id="closeHistoryModalBtn" aria-label="Zavřít historii">&times;</button>
+        <h2 id="historyModalTitle" data-i18n="historyModal.title">Historie výpočtů 🕒</h2>
+        <button class="modal-close-btn" id="closeHistoryModalBtn" aria-label="Zavřít historii" data-i18n-attr="aria-label:historyModal.closeAria">&times;</button>
       </div>
       <div class="history-controls-bar">
         <span class="history-count" id="historyCount">0 výpočtů</span>
-        <button class="history-clear-btn" id="clearHistoryBtn" type="button">Vymazat historii</button>
+        <button class="history-clear-btn" id="clearHistoryBtn" type="button" data-i18n="historyModal.clear">Vymazat historii</button>
       </div>
       <div class="modal-list history-list" id="historyList"></div>
     </div>
@@ -272,16 +272,16 @@
     <!-- Sandwich Menu Drawer Modal -->
     <div class="modal-overlay menu-overlay" id="menuModal" role="dialog" aria-modal="true" aria-labelledby="menuModalTitle">
       <div class="modal-header">
-        <h2 id="menuModalTitle">Menu a nástroje ☰</h2>
-        <button class="modal-close-btn" id="closeMenuModalBtn" aria-label="Zavřít menu">&times;</button>
+        <h2 id="menuModalTitle" data-i18n="menu.title">Menu a nástroje ☰</h2>
+        <button class="modal-close-btn" id="closeMenuModalBtn" aria-label="Zavřít menu" data-i18n-attr="aria-label:menu.closeAria">&times;</button>
       </div>
       <div class="menu-items-list">
         <!-- 0. Nastavení aplikace -->
         <button class="menu-item-btn" id="menuSettingsBtn" type="button">
           <span class="menu-item-icon" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa;">⚙️</span>
           <div class="menu-item-content">
-            <div class="menu-item-title">Nastavení aplikace</div>
-            <div class="menu-item-desc">Zvuky kláves, haptika, jazyk rozhraní a předvolby</div>
+            <div class="menu-item-title" data-i18n="menu.settings.title">Nastavení aplikace</div>
+            <div class="menu-item-desc" data-i18n="menu.settings.desc">Zvuky kláves, haptika, jazyk rozhraní a předvolby</div>
           </div>
           <span class="menu-item-arrow">➔</span>
         </button>
@@ -291,8 +291,8 @@
         <button class="menu-item-btn" id="menuDictBtn" type="button">
           <span class="menu-item-icon">📖</span>
           <div class="menu-item-content">
-            <div class="menu-item-title">Slovník rodinných vztahů</div>
-            <div class="menu-item-desc">Reverzní vyhledávač pojmů (ujec, deveř, zelva, šurin...)</div>
+            <div class="menu-item-title" data-i18n="menu.dict.title">Slovník rodinných vztahů</div>
+            <div class="menu-item-desc" data-i18n="menu.dict.desc">Reverzní vyhledávač pojmů (ujec, deveř, zelva, šurin...)</div>
           </div>
           <span class="menu-item-arrow">➔</span>
         </button>
@@ -301,8 +301,8 @@
         <button class="menu-item-btn" id="menuQuizBtn" type="button">
           <span class="menu-item-icon">🎓</span>
           <div class="menu-item-content">
-            <div class="menu-item-title">Kvíz a procvičování</div>
-            <div class="menu-item-desc">Otestuj své genealogické znalosti se skóre a sérií</div>
+            <div class="menu-item-title" data-i18n="menu.quiz.title">Kvíz a procvičování</div>
+            <div class="menu-item-desc" data-i18n="menu.quiz.desc">Otestuj své genealogické znalosti se skóre a sérií</div>
           </div>
           <span class="menu-item-arrow">➔</span>
         </button>
@@ -311,21 +311,21 @@
         <button class="menu-item-btn" id="menuHistoryBtn" type="button">
           <span class="menu-item-icon">🕒</span>
           <div class="menu-item-content">
-            <div class="menu-item-title">Historie výpočtů</div>
-            <div class="menu-item-desc">Záznam předchozích kalkulací a rychlé obnovení</div>
+            <div class="menu-item-title" data-i18n="menu.history.title">Historie výpočtů</div>
+            <div class="menu-item-desc" data-i18n="menu.history.desc">Záznam předchozích kalkulací a rychlé obnovení</div>
           </div>
           <span class="menu-item-arrow">➔</span>
         </button>
 
         <div class="menu-divider"></div>
-        <div class="menu-section-label">Pokročilé nástroje & Právo</div>
+        <div class="menu-section-label" data-i18n="menu.sectionTools">Pokročilé nástroje & Právo</div>
 
         <!-- 4. Export PNG kartičky -->
         <button class="menu-item-btn" id="menuDownloadCardBtn" type="button">
           <span class="menu-item-icon">🖼️</span>
           <div class="menu-item-content">
-            <div class="menu-item-title">Uložit kartičku jako PNG obrázek</div>
-            <div class="menu-item-desc">Vygenerovat reprezentativní vizitku pro sociální sítě</div>
+            <div class="menu-item-title" data-i18n="menu.card.title">Uložit kartičku jako PNG obrázek</div>
+            <div class="menu-item-desc" data-i18n="menu.card.desc">Vygenerovat reprezentativní vizitku pro sociální sítě</div>
           </div>
           <span class="menu-item-arrow">➔</span>
         </button>
@@ -334,8 +334,8 @@
         <button class="menu-item-btn" id="menuInheritanceBtn" type="button">
           <span class="menu-item-icon">⚖️</span>
           <div class="menu-item-content">
-            <div class="menu-item-title">Kalkulačka dědických tříd</div>
-            <div class="menu-item-desc">Zákonná dědická posloupnost ČR dle NOZ (1.–6. třída)</div>
+            <div class="menu-item-title" data-i18n="menu.inheritance.title">Kalkulačka dědických tříd</div>
+            <div class="menu-item-desc" data-i18n="menu.inheritance.desc">Zákonná dědická posloupnost ČR dle NOZ (1.–6. třída)</div>
           </div>
           <span class="menu-item-arrow">➔</span>
         </button>
@@ -344,8 +344,8 @@
         <button class="menu-item-btn" id="menuImpedimentBtn" type="button">
           <span class="menu-item-icon">💍</span>
           <div class="menu-item-content">
-            <div class="menu-item-title">Překážky manželství (§ 675 NOZ)</div>
-            <div class="menu-item-desc">Zákonné posouzení přípustnosti sňatku dle českého práva</div>
+            <div class="menu-item-title" data-i18n="menu.impediment.title">Překážky manželství (§ 675 NOZ)</div>
+            <div class="menu-item-desc" data-i18n="menu.impediment.desc">Zákonné posouzení přípustnosti sňatku dle českého práva</div>
           </div>
           <span class="menu-item-arrow">➔</span>
         </button>
@@ -354,8 +354,8 @@
         <button class="menu-item-btn" id="menuVoiceBtn" type="button">
           <span class="menu-item-icon">🎙️</span>
           <div class="menu-item-content">
-            <div class="menu-item-title">Hlasové zadávání (Diktování)</div>
-            <div class="menu-item-desc">Diktuj rodinný vztah hlasem přes mikrofon</div>
+            <div class="menu-item-title" data-i18n="menu.voice.title">Hlasové zadávání (Diktování)</div>
+            <div class="menu-item-desc" data-i18n="menu.voice.desc">Diktuj rodinný vztah hlasem přes mikrofon</div>
           </div>
           <span class="menu-item-arrow">➔</span>
         </button>
@@ -364,8 +364,8 @@
         <button class="menu-item-btn" id="menuCompareBtn" type="button">
           <span class="menu-item-icon">👥</span>
           <div class="menu-item-content">
-            <div class="menu-item-title">Porovnání dvou osob</div>
-            <div class="menu-item-desc">Určení vzájemného vztahu dvou různých členů rodiny</div>
+            <div class="menu-item-title" data-i18n="menu.compare.title">Porovnání dvou osob</div>
+            <div class="menu-item-desc" data-i18n="menu.compare.desc">Určení vzájemného vztahu dvou různých členů rodiny</div>
           </div>
           <span class="menu-item-arrow">➔</span>
         </button>
@@ -374,8 +374,8 @@
         <button class="menu-item-btn" id="menuGedcomBtn" type="button">
           <span class="menu-item-icon">📜</span>
           <div class="menu-item-content">
-            <div class="menu-item-title">Import rodokmenu GEDCOM (.ged)</div>
-            <div class="menu-item-desc">Analýza příbuzenských vztahů z Ancestry, MyHeritage či Gramps</div>
+            <div class="menu-item-title" data-i18n="menu.gedcom.title">Import rodokmenu GEDCOM (.ged)</div>
+            <div class="menu-item-desc" data-i18n="menu.gedcom.desc">Analýza příbuzenských vztahů z Ancestry, MyHeritage či Gramps</div>
           </div>
           <span class="menu-item-arrow">➔</span>
         </button>
@@ -384,21 +384,21 @@
         <button class="menu-item-btn" id="menuShortcutsBtn" type="button">
           <span class="menu-item-icon">⌨️</span>
           <div class="menu-item-content">
-            <div class="menu-item-title">Klávesové zkratky (Desktop)</div>
-            <div class="menu-item-desc">Rychlé ovládání kalkulačky pomocí fyzické klávesnice</div>
+            <div class="menu-item-title" data-i18n="menu.shortcuts.title">Klávesové zkratky (Desktop)</div>
+            <div class="menu-item-desc" data-i18n="menu.shortcuts.desc">Rychlé ovládání kalkulačky pomocí fyzické klávesnice</div>
           </div>
           <span class="menu-item-arrow">➔</span>
         </button>
 
         <div class="menu-divider"></div>
-        <div class="menu-section-label">O aplikaci & Podpora</div>
+        <div class="menu-section-label" data-i18n="menu.sectionAbout">O aplikaci & Podpora</div>
 
         <!-- 11. Novinky ve verzi (What's New) -->
         <button class="menu-item-btn" id="menuWhatsNewBtn" type="button">
           <span class="menu-item-icon" style="background: rgba(59, 130, 246, 0.16); color: #60a5fa;">✨</span>
           <div class="menu-item-content">
-            <div class="menu-item-title">Novinky (What's New) <span class="changelog-ver-pill">v1.1.1</span></div>
-            <div class="menu-item-desc">Přehled nových funkcí (feat) a oprav (bug) v aktuální verzi</div>
+            <div class="menu-item-title"><span data-i18n="menu.whatsNew.title">Novinky (What's New)</span> <span class="changelog-ver-pill">v1.1.1</span></div>
+            <div class="menu-item-desc" data-i18n="menu.whatsNew.desc">Přehled nových funkcí (feat) a oprav (bug) v aktuální verzi</div>
           </div>
           <span class="menu-item-arrow">➔</span>
         </button>
@@ -407,8 +407,8 @@
         <button class="menu-item-btn" id="menuDonateBtn" type="button">
           <span class="menu-item-icon" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24;">☕</span>
           <div class="menu-item-content">
-            <div class="menu-item-title" style="color: #fbbf24;">Podpořit vývoj ☕</div>
-            <div class="menu-item-desc">Aplikace je zcela bez reklam a sledování. Dobrovolný příspěvek potěší!</div>
+            <div class="menu-item-title" style="color: #fbbf24;" data-i18n="menu.donate.title">Podpořit vývoj ☕</div>
+            <div class="menu-item-desc" data-i18n="menu.donate.desc">Aplikace je zcela bez reklam a sledování. Dobrovolný příspěvek potěší!</div>
           </div>
           <span class="menu-item-arrow">➔</span>
         </button>
@@ -418,30 +418,30 @@
     <!-- Settings Modal (Samostatná obrazovka / modal nastavení) -->
     <div class="modal-overlay" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
       <div class="modal-header">
-        <h2 id="settingsModalTitle">Nastavení aplikace ⚙️</h2>
-        <button class="modal-close-btn" id="closeSettingsModalBtn" aria-label="Zavřít nastavení">&times;</button>
+        <h2 id="settingsModalTitle" data-i18n="settings.title">Nastavení aplikace ⚙️</h2>
+        <button class="modal-close-btn" id="closeSettingsModalBtn" aria-label="Zavřít nastavení" data-i18n-attr="aria-label:settings.closeAria">&times;</button>
       </div>
       <div class="settings-modal-body">
 
         <!-- Sekce Pravidla výpočtu a nejednoznačné vazby -->
         <div class="settings-section">
-          <div class="settings-section-title">Pravidla výpočtu a nejednoznačné vazby</div>
+          <div class="settings-section-title" data-i18n="settings.rules.section">Pravidla výpočtu a nejednoznačné vazby</div>
 
           <div class="setting-item setting-item-col">
             <div class="setting-item-info" style="width: 100%;">
               <div class="setting-item-label">
                 <span class="setting-item-icon">🔗</span>
-                <span>Výklad nepřímých vazeb (oklik)</span>
+                <span data-i18n="settings.prefer.label">Výklad nepřímých vazeb (oklik)</span>
               </div>
-              <div class="setting-item-desc">
+              <div class="setting-item-desc" data-i18n-html="settings.prefer.desc">
                 Jak vyhodnotit cesty zadané oklikou (např. <em>Já → Manželka → Syn</em> nebo <em>Já → Bratr → Sestra</em>):
               </div>
             </div>
             <div class="setting-pref-pills" style="width: 100%; display: flex; gap: 8px; margin-top: 6px;">
-              <button class="setting-gender-pill active" id="settingPrefOwn" type="button" style="flex: 1; text-align: center;">
+              <button class="setting-gender-pill active" id="settingPrefOwn" type="button" style="flex: 1; text-align: center;" data-i18n="settings.prefer.own">
                 🔗 Vlastní (zkracovat)
               </button>
-              <button class="setting-gender-pill" id="settingPrefStep" type="button" style="flex: 1; text-align: center;">
+              <button class="setting-gender-pill" id="settingPrefStep" type="button" style="flex: 1; text-align: center;" data-i18n="settings.prefer.step">
                 🔀 Nevlastní (nezkracovat)
               </button>
             </div>
@@ -451,9 +451,9 @@
             <div class="setting-item-info">
               <div class="setting-item-label">
                 <span class="setting-item-icon">✂️</span>
-                <span>Upozorňovat na zkrácení cesty</span>
+                <span data-i18n="settings.shorten.label">Upozorňovat na zkrácení cesty</span>
               </div>
-              <div class="setting-item-desc">Zobrazit vysvětlení, když aplikace v režimu Vlastní automaticky zkrátí naklikaný řetězec</div>
+              <div class="setting-item-desc" data-i18n="settings.shorten.desc">Zobrazit vysvětlení, když aplikace v režimu Vlastní automaticky zkrátí naklikaný řetězec</div>
             </div>
             <label class="switch-toggle" for="settingShortenNotifyToggle">
               <input type="checkbox" id="settingShortenNotifyToggle" checked>
@@ -463,59 +463,59 @@
 
           <details class="settings-rules-details" id="settingsRulesDetails">
             <summary class="settings-rules-summary">
-              <span>📖 Pravidla vyhodnocování cest a příklady</span>
+              <span data-i18n="settings.rulesSummary">📖 Pravidla vyhodnocování cest a příklady</span>
               <span class="settings-rules-chevron">▾</span>
             </summary>
             <div class="settings-rules-content">
               <div class="rules-block">
-                <div class="rules-block-title">1. Pravidlo neopakování uzlů (žádné cykly)</div>
-                <p>
+                <div class="rules-block-title" data-i18n="settings.rule1.title">1. Pravidlo neopakování uzlů (žádné cykly)</div>
+                <p data-i18n-html="settings.rule1.text">
                   Cesta v rodokmenu <strong>nikdy nevede zpět do již použitého uzlu</strong> – každý další krok představuje novou osobu.
                   Například cesta <code>Já → Otec → Syn</code> se nikdy nevrací zpět na <code>Já</code>, ale označuje druhého syna otce (vašeho <strong>bratra</strong>, případně <strong>polobratra</strong>).
                 </p>
               </div>
               <div class="rules-block">
-                <div class="rules-block-title">2. Slepá ulička (uzamčení zpětných tlačítek)</div>
-                <p>
+                <div class="rules-block-title" data-i18n="settings.rule2.title">2. Slepá ulička (uzamčení zpětných tlačítek)</div>
+                <p data-i18n-html="settings.rule2.text">
                   Pokud by některé tlačítko znamenalo <em>výhradně</em> návrat na předchozí osobu (např. klávesa <code>Manžel</code> hned po <code>Manželka</code>, nebo <code>Otec</code> hned po <code>Já (muž) → Syn</code>), tlačítko se automaticky <strong>deaktivuje (zešedne)</strong>.
                   Pro krok zpět použijte <code>⌫</code>; pokud chcete zadat dalšího partnera nebo nevlastního rodiče, stiskněte nejprve modifikátor <strong><code>⇧ Nevlastní</code></strong>.
                 </p>
               </div>
               <div class="rules-block">
-                <div class="rules-block-title">3. Přehled: Vlastní (zkracovat) vs. Nevlastní</div>
+                <div class="rules-block-title" data-i18n="settings.rule3.title">3. Přehled: Vlastní (zkracovat) vs. Nevlastní</div>
                 <table class="rules-examples-table">
                   <thead>
                     <tr>
-                      <th>Zadaná cesta</th>
-                      <th>🔗 Vlastní (zkrátí na)</th>
-                      <th>🔀 Nevlastní (nezkracuje)</th>
+                      <th data-i18n="settings.table.path">Zadaná cesta</th>
+                      <th data-i18n="settings.table.own">🔗 Vlastní (zkrátí na)</th>
+                      <th data-i18n="settings.table.step">🔀 Nevlastní (nezkracuje)</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td><code>Manželka → Syn</code></td>
-                      <td><strong>Syn</strong> (<code>Syn</code>)</td>
-                      <td><strong>Nevlastní syn</strong> (pastorek)</td>
+                      <td data-i18n-html="settings.table.r1.path"><code>Manželka → Syn</code></td>
+                      <td data-i18n-html="settings.table.r1.own"><strong>Syn</strong> (<code>Syn</code>)</td>
+                      <td data-i18n-html="settings.table.r1.step"><strong>Nevlastní syn</strong> (pastorek)</td>
                     </tr>
                     <tr>
-                      <td><code>Otec → Manželka</code></td>
-                      <td><strong>Matka</strong> (<code>Matka</code>)</td>
-                      <td><strong>Macecha</strong> (nevl. matka)</td>
+                      <td data-i18n-html="settings.table.r2.path"><code>Otec → Manželka</code></td>
+                      <td data-i18n-html="settings.table.r2.own"><strong>Matka</strong> (<code>Matka</code>)</td>
+                      <td data-i18n-html="settings.table.r2.step"><strong>Macecha</strong> (nevl. matka)</td>
                     </tr>
                     <tr>
-                      <td><code>Otec → Syn</code></td>
-                      <td><strong>Bratr</strong> (<code>Bratr</code>)</td>
-                      <td><strong>Polobratr jednokrevní</strong></td>
+                      <td data-i18n-html="settings.table.r3.path"><code>Otec → Syn</code></td>
+                      <td data-i18n-html="settings.table.r3.own"><strong>Bratr</strong> (<code>Bratr</code>)</td>
+                      <td data-i18n-html="settings.table.r3.step"><strong>Polobratr jednokrevní</strong></td>
                     </tr>
                     <tr>
-                      <td><code>Bratr → Sestra</code></td>
-                      <td><strong>Sestra</strong> (<code>Sestra</code>)</td>
-                      <td><strong>Nevlastní sestra</strong></td>
+                      <td data-i18n-html="settings.table.r4.path"><code>Bratr → Sestra</code></td>
+                      <td data-i18n-html="settings.table.r4.own"><strong>Sestra</strong> (<code>Sestra</code>)</td>
+                      <td data-i18n-html="settings.table.r4.step"><strong>Nevlastní sestra</strong></td>
                     </tr>
                     <tr>
-                      <td><code>Bratr → Otec</code></td>
-                      <td><strong>Otec</strong> (<code>Otec</code>)</td>
-                      <td><strong>Otčím</strong> (nevl. otec)</td>
+                      <td data-i18n-html="settings.table.r5.path"><code>Bratr → Otec</code></td>
+                      <td data-i18n-html="settings.table.r5.own"><strong>Otec</strong> (<code>Otec</code>)</td>
+                      <td data-i18n-html="settings.table.r5.step"><strong>Otčím</strong> (nevl. otec)</td>
                     </tr>
                   </tbody>
                 </table>
@@ -526,15 +526,15 @@
         
         <!-- Sekce Zvuk a haptika -->
         <div class="settings-section">
-          <div class="settings-section-title">Zvuk a odezva</div>
+          <div class="settings-section-title" data-i18n="settings.sound.section">Zvuk a odezva</div>
           
           <div class="setting-item">
             <div class="setting-item-info">
               <div class="setting-item-label">
                 <span class="setting-item-icon">🔊</span>
-                <span>Zvukové efekty klávesnice</span>
+                <span data-i18n="settings.sound.label">Zvukové efekty klávesnice</span>
               </div>
-              <div class="setting-item-desc">Zvukový doprovod při stisku tlačítek kalkulačky</div>
+              <div class="setting-item-desc" data-i18n="settings.sound.desc">Zvukový doprovod při stisku tlačítek kalkulačky</div>
             </div>
             <label class="switch-toggle" for="settingSoundToggle">
               <input type="checkbox" id="settingSoundToggle" checked>
@@ -546,9 +546,9 @@
             <div class="setting-item-info">
               <div class="setting-item-label">
                 <span class="setting-item-icon">📳</span>
-                <span>Haptická odezva (Vibrace)</span>
+                <span data-i18n="settings.haptic.label">Haptická odezva (Vibrace)</span>
               </div>
-              <div class="setting-item-desc">Jemné zavibrování při stisku tlačítek na telefonu</div>
+              <div class="setting-item-desc" data-i18n="settings.haptic.desc">Jemné zavibrování při stisku tlačítek na telefonu</div>
             </div>
             <label class="switch-toggle" for="settingHapticToggle">
               <input type="checkbox" id="settingHapticToggle" checked>
@@ -559,13 +559,13 @@
 
         <!-- Sekce Jazyk a zobrazení -->
         <div class="settings-section">
-          <div class="settings-section-title">Jazyk a zobrazení</div>
+          <div class="settings-section-title" data-i18n="settings.lang.section">Jazyk a zobrazení</div>
           
           <div class="setting-item clickable-setting" id="settingLangRow">
             <div class="setting-item-info">
               <div class="setting-item-label">
                 <span class="setting-item-icon">🌐</span>
-                <span>Jazyk rozhraní</span>
+                <span data-i18n="settings.lang.label">Jazyk rozhraní</span>
               </div>
               <div class="setting-item-desc" id="settingLangCurrentDesc">Čeština (25 světových jazyků)</div>
             </div>
@@ -579,112 +579,112 @@
             <div class="setting-item-info">
               <div class="setting-item-label">
                 <span class="setting-item-icon">👤</span>
-                <span>Výchozí pohlaví probanda</span>
+                <span data-i18n="settings.gender.label">Výchozí pohlaví probanda</span>
               </div>
-              <div class="setting-item-desc">Pohlaví pro výchozí osobu („Já“) při spuštění</div>
+              <div class="setting-item-desc" data-i18n="settings.gender.desc">Pohlaví pro výchozí osobu („Já“) při spuštění</div>
             </div>
             <div class="setting-gender-pills">
-              <button class="setting-gender-pill active" id="settingGenderMale" type="button">Muž ♂</button>
-              <button class="setting-gender-pill" id="settingGenderFemale" type="button">Žena ♀</button>
+              <button class="setting-gender-pill active" id="settingGenderMale" type="button" data-i18n="settings.gender.male">Muž ♂</button>
+              <button class="setting-gender-pill" id="settingGenderFemale" type="button" data-i18n="settings.gender.female">Žena ♀</button>
             </div>
           </div>
         </div>
 
         <!-- Sekce Informace a soukromí -->
         <div class="settings-section">
-          <div class="settings-section-title">O aplikaci &amp; Novinky</div>
+          <div class="settings-section-title" data-i18n="settings.about.section">O aplikaci &amp; Novinky</div>
           
           <div class="setting-item">
             <div class="setting-item-info">
               <div class="setting-item-label">
                 <span class="setting-item-icon">⭐</span>
-                <span>Rodinná kalkulačka vztahů</span>
+                <span data-i18n="settings.about.name">Rodinná kalkulačka vztahů</span>
                 <span class="changelog-ver-pill">v1.1.1</span>
               </div>
-              <div class="setting-item-desc">Verze 1.1.1 (build 7) • 100% offline nástroj • Bez reklam a sledování</div>
+              <div class="setting-item-desc" data-i18n="settings.about.desc">Verze 1.1.1 (build 7) • 100% offline nástroj • Bez reklam a sledování</div>
             </div>
           </div>
 
           <details class="settings-rules-details" id="settingsWhatsNewDetails">
             <summary class="settings-rules-summary">
-              <span>✨ Novinky / What's New (Changelog)</span>
+              <span data-i18n="settings.changelogSummary">✨ Novinky / What's New (Changelog)</span>
               <span class="settings-rules-chevron">▾</span>
             </summary>
             <div class="settings-rules-content changelog-content">
               <div class="changelog-version-block">
                 <div class="changelog-version-header">
-                  <strong>Verze 1.1.1 (build 7)</strong>
-                  <span class="changelog-date">Říjen 2026</span>
+                  <strong data-i18n="changelog.v111.head">Verze 1.1.1 (build 7)</strong>
+                  <span class="changelog-date" data-i18n="changelog.date.oct2026">Říjen 2026</span>
                 </div>
                 <ul class="changelog-list">
                   <li>
                     <span class="changelog-tag tag-bug">bug</span>
-                    <span><strong>Bezpečnostní oprava importu GEDCOM</strong> – jména, data a název souboru z importovaného rodokmenu se nyní bezpečně escapují a nemohou v aplikaci spustit kód. Přidána ochrana Content-Security-Policy.</span>
+                    <span data-i18n-html="changelog.v111.a"><strong>Bezpečnostní oprava importu GEDCOM</strong> – jména, data a název souboru z importovaného rodokmenu se nyní bezpečně escapují a nemohou v aplikaci spustit kód. Přidána ochrana Content-Security-Policy.</span>
                   </li>
                   <li>
                     <span class="changelog-tag tag-bug">bug</span>
-                    <span><strong>Offline mezipaměť</strong> – service worker ukládá jen soubory aplikace a písma (pouze GET požadavky), mezipaměť tak zbytečně neroste.</span>
+                    <span data-i18n-html="changelog.v111.b"><strong>Offline mezipaměť</strong> – service worker ukládá jen soubory aplikace a písma (pouze GET požadavky), mezipaměť tak zbytečně neroste.</span>
                   </li>
                 </ul>
               </div>
               <div class="changelog-version-block">
                 <div class="changelog-version-header">
-                  <strong>Verze 1.1.0 (build 6)</strong>
-                  <span class="changelog-date">Říjen 2026</span>
+                  <strong data-i18n="changelog.v110.head">Verze 1.1.0 (build 6)</strong>
+                  <span class="changelog-date" data-i18n="changelog.date.oct2026">Říjen 2026</span>
                 </div>
                 <ul class="changelog-list">
                   <li>
                     <span class="changelog-tag tag-feat">feat</span>
-                    <span><strong>Adaptivní dvousloupcový režim na šířku (Landscape) pro telefony, tablety a skládací zařízení (Android 16)</strong> – při otočení zařízení je klávesnice s modifikátory ergonomicky vlevo a displej s výsledkem vpravo.</span>
+                    <span data-i18n-html="changelog.v110.a"><strong>Adaptivní dvousloupcový režim na šířku (Landscape) pro telefony, tablety a skládací zařízení (Android 16)</strong> – při otočení zařízení je klávesnice s modifikátory ergonomicky vlevo a displej s výsledkem vpravo.</span>
                   </li>
                   <li>
                     <span class="changelog-tag tag-feat">feat</span>
-                    <span><strong>Přepínač výkladu nejednoznačných vazeb (<code>🔗 Vlastní</code> vs. <code>🔀 Nevlastní</code>)</strong> na liště modifikátorů i v Nastavení pro volbu mezi automatickým zkracováním oklik (např. <em>Manželka → Syn = Syn</em>) a nevlastním výkladem (<em>Nevlastní syn / pastorek</em>).</span>
+                    <span data-i18n-html="changelog.v110.b"><strong>Přepínač výkladu nejednoznačných vazeb (<code>🔗 Vlastní</code> vs. <code>🔀 Nevlastní</code>)</strong> na liště modifikátorů i v Nastavení pro volbu mezi automatickým zkracováním oklik (např. <em>Manželka → Syn = Syn</em>) a nevlastním výkladem (<em>Nevlastní syn / pastorek</em>).</span>
                   </li>
                   <li>
                     <span class="changelog-tag tag-feat">feat</span>
-                    <span><strong>Pravidlo prosté cesty a hlídač slepých uliček</strong> – automatické uzamčení zpětných kláves, které by vracely cestu do již navštíveného uzlu (s odemčením po stisku <code>⇧ Nevlastní</code>).</span>
+                    <span data-i18n-html="changelog.v110.c"><strong>Pravidlo prosté cesty a hlídač slepých uliček</strong> – automatické uzamčení zpětných kláves, které by vracely cestu do již navštíveného uzlu (s odemčením po stisku <code>⇧ Nevlastní</code>).</span>
                   </li>
                   <li>
                     <span class="changelog-tag tag-feat">feat</span>
-                    <span><strong>Informační lišta při zkrácení řetězce</strong> s vysvětlením, jedním kliknutím pro přepnutí na nevlastní vztah a volbou <em>„Už nezobrazovat“</em>.</span>
+                    <span data-i18n-html="changelog.v110.d"><strong>Informační lišta při zkrácení řetězce</strong> s vysvětlením, jedním kliknutím pro přepnutí na nevlastní vztah a volbou <em>„Už nezobrazovat“</em>.</span>
                   </li>
                   <li>
                     <span class="changelog-tag tag-feat">feat</span>
-                    <span><strong>Podpora stejnopohlavních afinitních vazeb</strong> v kalkulačce (<em>bratr → manžel = Švagr</em>, <em>sestra → manželka = Švagrová</em>, <em>syn → manžel = Zeť</em>, <em>dcera → manželka = Snacha</em>) při zachování čistě tradičního fondu otázek v Kvízu.</span>
+                    <span data-i18n-html="changelog.v110.e"><strong>Podpora stejnopohlavních afinitních vazeb</strong> v kalkulačce (<em>bratr → manžel = Švagr</em>, <em>sestra → manželka = Švagrová</em>, <em>syn → manžel = Zeť</em>, <em>dcera → manželka = Snacha</em>) při zachování čistě tradičního fondu otázek v Kvízu.</span>
                   </li>
                   <li>
                     <span class="changelog-tag tag-bug">bug</span>
-                    <span><strong>Kompletní pokrytí všech 2<sup>k</sup> kombinací pohlaví u 2. kolene a svatovství</strong> – opraveno 58 dříve nepokrytých kombinací pro <em>Bratrance/Sestřenice z 2. kolene</em> (všech 32 cest), <em>Strýce/Tety z 2. kolena</em> (16 cest), <em>Synovce/Neteře z 2. kolena</em> (16 cest) a <em>Svaty/Svatky</em> (8 cest).</span>
+                    <span data-i18n-html="changelog.v110.f"><strong>Kompletní pokrytí všech 2<sup>k</sup> kombinací pohlaví u 2. kolene a svatovství</strong> – opraveno 58 dříve nepokrytých kombinací pro <em>Bratrance/Sestřenice z 2. kolene</em> (všech 32 cest), <em>Strýce/Tety z 2. kolena</em> (16 cest), <em>Synovce/Neteře z 2. kolena</em> (16 cest) a <em>Svaty/Svatky</em> (8 cest).</span>
                   </li>
                   <li>
                     <span class="changelog-tag tag-bug">bug</span>
-                    <span><strong>Víceúrovňové redukce přes potomky a uprostřed řetězce</strong> – opraveno vyhodnocení cest typu <em>Bratr → Syn → Otec = Bratr</em>, <em>Syn → Syn → Matka = Snacha</em>, <em>Otec → Bratr → Syn → Matka = Teta</em> a zachování rodinných vazeb uprostřed cesty i v režimu <em>Preferovat nevlastní</em>.</span>
+                    <span data-i18n-html="changelog.v110.g"><strong>Víceúrovňové redukce přes potomky a uprostřed řetězce</strong> – opraveno vyhodnocení cest typu <em>Bratr → Syn → Otec = Bratr</em>, <em>Syn → Syn → Matka = Snacha</em>, <em>Otec → Bratr → Syn → Matka = Teta</em> a zachování rodinných vazeb uprostřed cesty i v režimu <em>Preferovat nevlastní</em>.</span>
                   </li>
                   <li>
                     <span class="changelog-tag tag-bug">bug</span>
-                    <span><strong>Doplnění přímých položek Druh / Družka (<code>step_h</code>, <code>step_w</code>)</strong> a partnerů otčíma/macechy a hlubokých generací <em>Praprastrýc</em>, <em>Prapratchán</em> a <em>Praprazeť</em>.</span>
+                    <span data-i18n-html="changelog.v110.h"><strong>Doplnění přímých položek Druh / Družka (<code>step_h</code>, <code>step_w</code>)</strong> a partnerů otčíma/macechy a hlubokých generací <em>Praprastrýc</em>, <em>Prapratchán</em> a <em>Praprazeť</em>.</span>
                   </li>
                 </ul>
               </div>
 
               <div class="changelog-version-block">
                 <div class="changelog-version-header">
-                  <strong>Verze 1.0.3 (build 4)</strong>
-                  <span class="changelog-date">Předchozí vydání</span>
+                  <strong data-i18n="changelog.v103.head">Verze 1.0.3 (build 4)</strong>
+                  <span class="changelog-date" data-i18n="changelog.date.previous">Předchozí vydání</span>
                 </div>
                 <ul class="changelog-list">
                   <li>
                     <span class="changelog-tag tag-feat">feat</span>
-                    <span><strong>Samostatná obrazovka Nastavení aplikace (<code>⚙️</code>)</strong> a nová dvouřádková hlavička.</span>
+                    <span data-i18n-html="changelog.v103.a"><strong>Samostatná obrazovka Nastavení aplikace (<code>⚙️</code>)</strong> a nová dvouřádková hlavička.</span>
                   </li>
                   <li>
                     <span class="changelog-tag tag-feat">feat</span>
-                    <span><strong>Přenos životních dat z GEDCOMu do minirodokmenu</strong> a obousměrná inverze stromu při zobrazení vzájemného vztahu.</span>
+                    <span data-i18n-html="changelog.v103.b"><strong>Přenos životních dat z GEDCOMu do minirodokmenu</strong> a obousměrná inverze stromu při zobrazení vzájemného vztahu.</span>
                   </li>
                   <li>
                     <span class="changelog-tag tag-bug">bug</span>
-                    <span><strong>Přesný výpočet DNA (~25 %), 3. dědické třídy a překážky sňatku (§ 675 NOZ)</strong> u polorodých sourozenců a afinitních synovců/prasynovců (0 % DNA).</span>
+                    <span data-i18n-html="changelog.v103.c"><strong>Přesný výpočet DNA (~25 %), 3. dědické třídy a překážky sňatku (§ 675 NOZ)</strong> u polorodých sourozenců a afinitních synovců/prasynovců (0 % DNA).</span>
                   </li>
                 </ul>
               </div>
@@ -695,12 +695,12 @@
             <div class="setting-item-info">
               <div class="setting-item-label">
                 <span class="setting-item-icon">🔒</span>
-                <span>Zásady ochrany osobních údajů</span>
+                <span data-i18n="settings.privacy.label">Zásady ochrany osobních údajů</span>
               </div>
-              <div class="setting-item-desc">Informace o nulovém sběru dat a lokálním zpracování</div>
+              <div class="setting-item-desc" data-i18n="settings.privacy.desc">Informace o nulovém sběru dat a lokálním zpracování</div>
             </div>
             <a href="privacy.html" class="setting-action-btn" target="_blank">
-              <span>Zobrazit</span>
+              <span data-i18n="settings.privacy.open">Zobrazit</span>
               <span class="setting-arrow">➔</span>
             </a>
           </div>
@@ -712,8 +712,8 @@
     <!-- Inheritance Modal (Dědické třídy dle NOZ) -->
     <div class="modal-overlay" id="inheritanceModal" role="dialog" aria-modal="true" aria-labelledby="inheritanceModalTitle">
       <div class="modal-header">
-        <h2 id="inheritanceModalTitle">Dědické třídy (NOZ ČR) ⚖️</h2>
-        <button class="modal-close-btn" id="closeInheritanceModalBtn" aria-label="Zavřít dědické třídy">&times;</button>
+        <h2 id="inheritanceModalTitle" data-i18n="inheritanceModal.title">Dědické třídy (NOZ ČR) ⚖️</h2>
+        <button class="modal-close-btn" id="closeInheritanceModalBtn" aria-label="Zavřít dědické třídy" data-i18n-attr="aria-label:inheritanceModal.closeAria">&times;</button>
       </div>
       <div class="tree-modal-body" id="inheritanceModalBody"></div>
     </div>
@@ -721,8 +721,8 @@
     <!-- Marriage Impediment Modal (§ 675 NOZ) -->
     <div class="modal-overlay" id="impedimentModal" role="dialog" aria-modal="true" aria-labelledby="impedimentModalTitle">
       <div class="modal-header">
-        <h2 id="impedimentModalTitle">Překážky manželství (§ 675 NOZ) 💍</h2>
-        <button class="modal-close-btn" id="closeImpedimentModalBtn" aria-label="Zavřít překážky manželství">&times;</button>
+        <h2 id="impedimentModalTitle" data-i18n="impedimentModal.title">Překážky manželství (§ 675 NOZ) 💍</h2>
+        <button class="modal-close-btn" id="closeImpedimentModalBtn" aria-label="Zavřít překážky manželství" data-i18n-attr="aria-label:impedimentModal.closeAria">&times;</button>
       </div>
       <div class="tree-modal-body" id="impedimentModalBody"></div>
     </div>
@@ -730,14 +730,14 @@
     <!-- Voice Input Modal (Diktování) -->
     <div class="modal-overlay" id="voiceModal" role="dialog" aria-modal="true" aria-labelledby="voiceModalTitle">
       <div class="modal-header">
-        <h2 id="voiceModalTitle">Hlasové zadávání 🎙️</h2>
-        <button class="modal-close-btn" id="closeVoiceModalBtn" aria-label="Zavřít hlasové zadávání">&times;</button>
+        <h2 id="voiceModalTitle" data-i18n="voiceModal.title">Hlasové zadávání 🎙️</h2>
+        <button class="modal-close-btn" id="closeVoiceModalBtn" aria-label="Zavřít hlasové zadávání" data-i18n-attr="aria-label:voiceModal.closeAria">&times;</button>
       </div>
       <div class="voice-modal-body">
         <div class="voice-mic-circle" id="voiceMicCircle">🎙️</div>
-        <div class="voice-status-text" id="voiceStatusText">Poslouchám... Mluvte zřetelně</div>
-        <div class="voice-transcript-box" id="voiceTranscriptBox">Řekněte například: „otec matka bratr syn“ nebo „father brother“</div>
-        <div class="voice-keywords-hint">
+        <div class="voice-status-text" id="voiceStatusText" data-i18n="voiceModal.status">Poslouchám... Mluvte zřetelně</div>
+        <div class="voice-transcript-box" id="voiceTranscriptBox" data-i18n="voiceModal.example">Řekněte například: „otec matka bratr syn“ nebo „father brother“</div>
+        <div class="voice-keywords-hint" data-i18n-html="voiceModal.keywords">
           Podporovaná klíčová slova: <strong>otec, matka, bratr, sestra, syn, dcera, manžel, manželka, macecha, otčím, kmotr, kmotra</strong>
         </div>
       </div>
@@ -746,19 +746,19 @@
     <!-- Compare Two Persons Modal -->
     <div class="modal-overlay" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
       <div class="modal-header">
-        <h2 id="compareModalTitle">Porovnání dvou příbuzných 👥</h2>
-        <button class="modal-close-btn" id="closeCompareModalBtn" aria-label="Zavřít porovnání">&times;</button>
+        <h2 id="compareModalTitle" data-i18n="compareModal.title">Porovnání dvou příbuzných 👥</h2>
+        <button class="modal-close-btn" id="closeCompareModalBtn" aria-label="Zavřít porovnání" data-i18n-attr="aria-label:compareModal.closeAria">&times;</button>
       </div>
       <div class="compare-modal-body">
         <div class="compare-row">
-          <label class="compare-label" for="comparePersonA">První osoba (vztah ke mně):</label>
+          <label class="compare-label" for="comparePersonA" data-i18n="compareModal.personA">První osoba (vztah ke mně):</label>
           <select class="compare-select" id="comparePersonA"></select>
         </div>
         <div class="compare-row">
-          <label class="compare-label" for="comparePersonB">Druhá osoba (vztah ke mně):</label>
+          <label class="compare-label" for="comparePersonB" data-i18n="compareModal.personB">Druhá osoba (vztah ke mně):</label>
           <select class="compare-select" id="comparePersonB"></select>
         </div>
-        <button class="compare-btn" id="executeCompareBtn" type="button">Spočítat vzájemný vztah ➔</button>
+        <button class="compare-btn" id="executeCompareBtn" type="button" data-i18n="compareModal.execute">Spočítat vzájemný vztah ➔</button>
         <div class="compare-result-card" id="compareResultCard" style="display: none;">
           <div class="compare-result-title" id="compareResultTitle"></div>
           <div class="compare-result-desc" id="compareResultDesc"></div>
@@ -769,36 +769,36 @@
     <!-- GEDCOM Modal -->
     <div class="modal-overlay" id="gedcomModal" role="dialog" aria-modal="true" aria-labelledby="gedcomModalTitle">
       <div class="modal-header">
-        <h2 id="gedcomModalTitle">Import rodokmenu GEDCOM (.ged) 📜</h2>
-        <button class="modal-close-btn" id="closeGedcomModalBtn" aria-label="Zavřít import GEDCOM">&times;</button>
+        <h2 id="gedcomModalTitle" data-i18n="gedcomModal.title">Import rodokmenu GEDCOM (.ged) 📜</h2>
+        <button class="modal-close-btn" id="closeGedcomModalBtn" aria-label="Zavřít import GEDCOM" data-i18n-attr="aria-label:gedcomModal.closeAria">&times;</button>
       </div>
       <div class="compare-modal-body gedcom-modal-body">
         <input type="file" id="gedcomFileInput" accept=".ged" style="display: none;">
         <div class="gedcom-actions-row">
-          <button class="compare-btn gedcom-btn-upload" id="uploadGedcomBtn" type="button">📁 Nahrát .ged soubor</button>
-          <button class="compare-btn gedcom-btn-sample" id="sampleGedcomBtn" type="button">🌳 Načíst ukázkový rodokmen</button>
+          <button class="compare-btn gedcom-btn-upload" id="uploadGedcomBtn" type="button" data-i18n="gedcomModal.upload">📁 Nahrát .ged soubor</button>
+          <button class="compare-btn gedcom-btn-sample" id="sampleGedcomBtn" type="button" data-i18n="gedcomModal.sample">🌳 Načíst ukázkový rodokmen</button>
         </div>
-        <div class="gedcom-status-box" id="gedcomStatusBox">
+        <div class="gedcom-status-box" id="gedcomStatusBox" data-i18n="gedcomModal.status">
           Nahrajte soubor .ged ze softwaru MyHeritage, Gramps, Ancestry, nebo načtěte ukázkový rodokmen.
         </div>
         <div class="gedcom-select-section" id="gedcomSelectSection" style="display: none;">
           <div class="compare-row">
-            <label class="compare-label" for="gedcomPersonA">Výchozí osoba (JÁ / Proband):</label>
+            <label class="compare-label" for="gedcomPersonA" data-i18n="gedcomModal.personA">Výchozí osoba (JÁ / Proband):</label>
             <select class="compare-select" id="gedcomPersonA"></select>
           </div>
           <div class="compare-row">
-            <label class="compare-label" for="gedcomPersonB">Hledaný příbuzný:</label>
+            <label class="compare-label" for="gedcomPersonB" data-i18n="gedcomModal.personB">Hledaný příbuzný:</label>
             <select class="compare-select" id="gedcomPersonB"></select>
           </div>
-          <button class="compare-btn" id="executeGedcomBtn" type="button">Vyhodnotit příbuzenský vztah ➔</button>
+          <button class="compare-btn" id="executeGedcomBtn" type="button" data-i18n="gedcomModal.execute">Vyhodnotit příbuzenský vztah ➔</button>
           <div class="compare-result-card" id="gedcomResultCard" style="display: none;">
             <div class="compare-result-title" id="gedcomResultTitle"></div>
             <div class="compare-result-desc" id="gedcomResultDesc"></div>
             <div style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap;">
-              <button class="compare-btn gedcom-transfer-btn" id="transferGedcomBtn" type="button" style="flex: 1; min-width: 130px; margin-top: 0; background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+              <button class="compare-btn gedcom-transfer-btn" id="transferGedcomBtn" type="button" style="flex: 1; min-width: 130px; margin-top: 0; background: linear-gradient(135deg, #10b981 0%, #059669 100%);" data-i18n="gedcomModal.transfer">
                 Přenést do kalkulačky ➔
               </button>
-              <button class="compare-btn" id="viewGedcomTreeBtn" type="button" style="flex: 1; min-width: 130px; margin-top: 0; background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);">
+              <button class="compare-btn" id="viewGedcomTreeBtn" type="button" style="flex: 1; min-width: 130px; margin-top: 0; background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);" data-i18n="gedcomModal.viewTree">
                 Vizuální rodokmen 🌳
               </button>
             </div>
@@ -810,33 +810,33 @@
     <!-- Keyboard Shortcuts Modal -->
     <div class="modal-overlay" id="shortcutsModal" role="dialog" aria-modal="true" aria-labelledby="shortcutsModalTitle">
       <div class="modal-header">
-        <h2 id="shortcutsModalTitle">Klávesové zkratky (Desktop) ⌨️</h2>
-        <button class="modal-close-btn" id="closeShortcutsModalBtn" aria-label="Zavřít klávesové zkratky">&times;</button>
+        <h2 id="shortcutsModalTitle" data-i18n="shortcuts.title">Klávesové zkratky (Desktop) ⌨️</h2>
+        <button class="modal-close-btn" id="closeShortcutsModalBtn" aria-label="Zavřít klávesové zkratky" data-i18n-attr="aria-label:shortcuts.closeAria">&times;</button>
       </div>
       <div class="shortcuts-modal-body">
-        <div class="shortcuts-group-title">Základní vztahy</div>
+        <div class="shortcuts-group-title" data-i18n="shortcuts.groupRelations">Základní vztahy</div>
         <div class="shortcuts-grid">
-          <div class="shortcut-item"><kbd>F</kbd> <span>Otec (Father)</span></div>
-          <div class="shortcut-item"><kbd>M</kbd> <span>Matka (Mother)</span></div>
-          <div class="shortcut-item"><kbd>S</kbd> <span>Syn (Son)</span></div>
-          <div class="shortcut-item"><kbd>D</kbd> <span>Dcera (Daughter)</span></div>
-          <div class="shortcut-item"><kbd>B</kbd> <span>Bratr starší</span></div>
-          <div class="shortcut-item"><kbd>Shift</kbd> + <kbd>B</kbd> <span>Bratr mladší</span></div>
-          <div class="shortcut-item"><kbd>X</kbd> <span>Sestra starší</span></div>
-          <div class="shortcut-item"><kbd>Shift</kbd> + <kbd>X</kbd> <span>Sestra mladší</span></div>
-          <div class="shortcut-item"><kbd>H</kbd> <span>Manžel (Husband)</span></div>
-          <div class="shortcut-item"><kbd>W</kbd> <span>Manželka (Wife)</span></div>
+          <div class="shortcut-item"><kbd>F</kbd> <span data-i18n="shortcuts.father">Otec (Father)</span></div>
+          <div class="shortcut-item"><kbd>M</kbd> <span data-i18n="shortcuts.mother">Matka (Mother)</span></div>
+          <div class="shortcut-item"><kbd>S</kbd> <span data-i18n="shortcuts.son">Syn (Son)</span></div>
+          <div class="shortcut-item"><kbd>D</kbd> <span data-i18n="shortcuts.daughter">Dcera (Daughter)</span></div>
+          <div class="shortcut-item"><kbd>B</kbd> <span data-i18n="shortcuts.brotherOlder">Bratr starší</span></div>
+          <div class="shortcut-item"><kbd>Shift</kbd> + <kbd>B</kbd> <span data-i18n="shortcuts.brotherYounger">Bratr mladší</span></div>
+          <div class="shortcut-item"><kbd>X</kbd> <span data-i18n="shortcuts.sisterOlder">Sestra starší</span></div>
+          <div class="shortcut-item"><kbd>Shift</kbd> + <kbd>X</kbd> <span data-i18n="shortcuts.sisterYounger">Sestra mladší</span></div>
+          <div class="shortcut-item"><kbd>H</kbd> <span data-i18n="shortcuts.husband">Manžel (Husband)</span></div>
+          <div class="shortcut-item"><kbd>W</kbd> <span data-i18n="shortcuts.wife">Manželka (Wife)</span></div>
         </div>
 
-        <div class="shortcuts-group-title" style="margin-top: 14px;">Ovládání kalkulačky</div>
+        <div class="shortcuts-group-title" style="margin-top: 14px;" data-i18n="shortcuts.groupControl">Ovládání kalkulačky</div>
         <div class="shortcuts-grid">
-          <div class="shortcut-item"><kbd>Enter</kbd> / <kbd>=</kbd> <span>Spočítat výsledek</span></div>
-          <div class="shortcut-item"><kbd>C</kbd> / <kbd>Esc</kbd> <span>Vymazat vše (Clear)</span></div>
-          <div class="shortcut-item"><kbd>⌫</kbd> / <kbd>Del</kbd> <span>Smazat poslední krok</span></div>
-          <div class="shortcut-item"><kbd>R</kbd> / <kbd>I</kbd> <span>Vzájemný vztah (互查)</span></div>
-          <div class="shortcut-item"><kbd>Tab</kbd> <span>Modifikátor Nevlastní (⇧)</span></div>
-          <div class="shortcut-item"><kbd>G</kbd> / <kbd>Space</kbd> <span>Modifikátor Křestní (✝)</span></div>
-          <div class="shortcut-item"><kbd>?</kbd> <span>Tato nápověda zkratek</span></div>
+          <div class="shortcut-item"><kbd>Enter</kbd> / <kbd>=</kbd> <span data-i18n="shortcuts.calculate">Spočítat výsledek</span></div>
+          <div class="shortcut-item"><kbd>C</kbd> / <kbd>Esc</kbd> <span data-i18n="shortcuts.clear">Vymazat vše (Clear)</span></div>
+          <div class="shortcut-item"><kbd>⌫</kbd> / <kbd>Del</kbd> <span data-i18n="shortcuts.backspace">Smazat poslední krok</span></div>
+          <div class="shortcut-item"><kbd>R</kbd> / <kbd>I</kbd> <span data-i18n="shortcuts.mutual">Vzájemný vztah (互查)</span></div>
+          <div class="shortcut-item"><kbd>Tab</kbd> <span data-i18n="shortcuts.modStep">Modifikátor Nevlastní (⇧)</span></div>
+          <div class="shortcut-item"><kbd>G</kbd> / <kbd>Space</kbd> <span data-i18n="shortcuts.modGod">Modifikátor Křestní (✝)</span></div>
+          <div class="shortcut-item"><kbd>?</kbd> <span data-i18n="shortcuts.help">Tato nápověda zkratek</span></div>
         </div>
       </div>
     </div>
@@ -844,17 +844,17 @@
     <!-- Donate / Support Modal -->
     <div class="modal-overlay" id="donateModal" role="dialog" aria-modal="true" aria-labelledby="donateModalTitle">
       <div class="modal-header">
-        <h2 id="donateModalTitle">Podpořit vývoj aplikace ☕</h2>
-        <button class="modal-close-btn" id="closeDonateModalBtn" aria-label="Zavřít podporu">&times;</button>
+        <h2 id="donateModalTitle" data-i18n="donateModal.title">Podpořit vývoj aplikace ☕</h2>
+        <button class="modal-close-btn" id="closeDonateModalBtn" aria-label="Zavřít podporu" data-i18n-attr="aria-label:donateModal.closeAria">&times;</button>
       </div>
       <div class="donate-modal-body">
         <div class="donate-hero-card">
-          <div class="donate-badge">⭐ 100% BEZ REKLAM & SLEDOVÁNÍ</div>
-          <h3 class="donate-hero-title">Děkujeme, že používáte Rodinnou kalkulačku!</h3>
-          <p class="donate-hero-p">
+          <div class="donate-badge" data-i18n="donate.badge">⭐ 100% BEZ REKLAM & SLEDOVÁNÍ</div>
+          <h3 class="donate-hero-title" data-i18n="donate.heroTitle">Děkujeme, že používáte Rodinnou kalkulačku!</h3>
+          <p class="donate-hero-p" data-i18n="donate.p1">
             Tato aplikace vznikla z lásky ke genealogii a rodinné historii. Je plně funkční offline, neshromažďuje žádná data a neobsahuje žádné reklamy ani sledovací skripty.
           </p>
-          <p class="donate-hero-p">
+          <p class="donate-hero-p" data-i18n="donate.p2">
             Pokud vám aplikace pomohla nebo udělala radost, můžete její další vývoj podpořit drobným příspěvkem na kávu:
           </p>
         </div>
@@ -864,20 +864,20 @@
           <div class="donate-option-header">
             <span class="donate-option-icon">🇨🇿</span>
             <div>
-              <div class="donate-option-title">Rychlá platba QR kódem (Česká republika)</div>
-              <div class="donate-option-sub">0 % poplatků, platba z libovolné mobilní banky (ČSOB, KB, Air Bank, Fio, Spořitelna...)</div>
+              <div class="donate-option-title" data-i18n="donate.qr.title">Rychlá platba QR kódem (Česká republika)</div>
+              <div class="donate-option-sub" data-i18n="donate.qr.sub">0 % poplatků, platba z libovolné mobilní banky (ČSOB, KB, Air Bank, Fio, Spořitelna...)</div>
             </div>
           </div>
           <div class="donate-qr-wrapper">
             <div class="donate-qr-box">
-              <img src="img/qr-platba.svg" width="150" height="150" alt="QR kód pro platbu (Partners Banka)" class="donate-qr-img" />
+              <img src="img/qr-platba.svg" width="150" height="150" alt="QR kód pro platbu (Partners Banka)" class="donate-qr-img" data-i18n-attr="alt:donate.qr.alt"/>
             </div>
             <div class="donate-bank-details">
               <div class="donate-bank-row">
-                <span class="donate-bank-lbl">Číslo účtu (Partners Banka):</span>
+                <span class="donate-bank-lbl" data-i18n="donate.account">Číslo účtu (Partners Banka):</span>
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
                   <span class="donate-bank-val" id="donateAccNumber" style="font-weight: 700; color: #38bdf8;">3649682601 / 6363</span>
-                  <button class="donate-copy-btn" id="copyAccBtn" type="button" title="Zkopírovat číslo účtu">📋 Kopírovat</button>
+                  <button class="donate-copy-btn" id="copyAccBtn" type="button" title="Zkopírovat číslo účtu" data-i18n-attr="title:donate.copyTitle" data-i18n="donate.copy">📋 Kopírovat</button>
                 </div>
               </div>
               <div class="donate-bank-row">
@@ -885,12 +885,12 @@
                 <span class="donate-bank-val" style="font-size: 0.82rem; color: #a1a1aa;">CZ5863630000003649682601</span>
               </div>
               <div class="donate-bank-row">
-                <span class="donate-bank-lbl">Zpráva pro příjemce:</span>
+                <span class="donate-bank-lbl" data-i18n="donate.message">Zpráva pro příjemce:</span>
                 <span class="donate-bank-val" style="color: #cbd5e1;">Podpora Rodinná kalkulačka</span>
               </div>
               <div class="donate-bank-row">
-                <span class="donate-bank-lbl">Doporučený příspěvek:</span>
-                <span class="donate-bank-val" style="color: #fbbf24; font-weight: 700;">50 Kč (nebo libovolný)</span>
+                <span class="donate-bank-lbl" data-i18n="donate.recommended">Doporučený příspěvek:</span>
+                <span class="donate-bank-val" style="color: #fbbf24; font-weight: 700;" data-i18n="donate.recommendedValue">50 Kč (nebo libovolný)</span>
               </div>
             </div>
           </div>
@@ -901,13 +901,13 @@
           <div class="donate-option-header">
             <span class="donate-option-icon">🌍</span>
             <div>
-              <div class="donate-option-title">Online platba (Ko-fi / Karta / Google Pay)</div>
-              <div class="donate-option-sub">Mezinárodní podpora jedním kliknutím bez nutnosti bankovního převodu</div>
+              <div class="donate-option-title" data-i18n="donate.online.title">Online platba (Ko-fi / Karta / Google Pay)</div>
+              <div class="donate-option-sub" data-i18n="donate.online.sub">Mezinárodní podpora jedním kliknutím bez nutnosti bankovního převodu</div>
             </div>
           </div>
           <div class="donate-links-row">
             <a href="https://ko-fi.com/filipnovak58405" target="_blank" rel="noopener noreferrer" class="donate-link-btn kofi-btn">
-              <span>☕</span> Koupit kávu na Ko-fi
+              <span>☕</span> <span data-i18n="donate.kofi">Koupit kávu na Ko-fi</span>
             </a>
             <!-- Buy Me a Coffee (připraveno pro doplnění odkazu)
             <a href="https://buymeacoffee.com" target="_blank" rel="noopener noreferrer" class="donate-link-btn buyme-btn">
@@ -922,11 +922,11 @@
           <div class="donate-option-header">
             <span class="donate-option-icon">⭐</span>
             <div>
-              <div class="donate-option-title">Podpořte aplikaci recenzí</div>
-              <div class="donate-option-sub">Pěkná recenze a 5 hvězdiček na Google Play pomůže ostatním rodinám aplikaci najít</div>
+              <div class="donate-option-title" data-i18n="donate.review.title">Podpořte aplikaci recenzí</div>
+              <div class="donate-option-sub" data-i18n="donate.review.sub">Pěkná recenze a 5 hvězdiček na Google Play pomůže ostatním rodinám aplikaci najít</div>
             </div>
           </div>
-          <button class="donate-review-btn" id="openPlayReviewBtn" type="button">
+          <button class="donate-review-btn" id="openPlayReviewBtn" type="button" data-i18n="donate.review.btn">
             ★ Ohodnotit aplikaci na Google Play ★
           </button>
         </div>

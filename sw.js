@@ -2,7 +2,7 @@
  * Service Worker pro offline běh rodinné kalkulačky
  */
 
-const CACHE_NAME = 'family-calc-v23';
+const CACHE_NAME = 'family-calc-v24';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -13,6 +13,10 @@ const ASSETS_TO_CACHE = [
   './js/utils/html.js',
   './js/i18n/index.js',
   './js/i18n/languages.js',
+  './js/i18n/ui/index.js',
+  './js/i18n/ui/cs.js',
+  './js/i18n/ui/sk.js',
+  './js/i18n/ui/en.js',
   './js/i18n/cs.js',
   './js/i18n/sk.js',
   './js/i18n/pl.js',
