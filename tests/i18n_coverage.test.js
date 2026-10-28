@@ -68,5 +68,16 @@ assertTrue(tp('cs', 'steps', 1) === '1 krok' && tp('cs', 'steps', 3) === '3 krok
 assertTrue(tp('sk', 'steps', 1) === '1 krok' && tp('sk', 'steps', 2) === '2 kroky' && tp('sk', 'steps', 7) === '7 krokov', 'tp() sk: 1/2-4/5+');
 assertTrue(tp('en', 'steps', 1) === '1 step' && tp('en', 'steps', 2) === '2 steps' && tp('en', 'steps', 0) === '0 steps', 'tp() en: one/many');
 
+// Klíče použité v js/app.js (this.tr('key') / this.trp('key')) existují v ui/cs.js
+const appSrc = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+const appKeys = [...appSrc.matchAll(/\.tr\(\s*'([^']+)'/g)].map(m => m[1]);
+const appPluralKeys = [...appSrc.matchAll(/\.trp\(\s*'([^']+)'/g)].map(m => m[1]);
+const missingApp = [
+  ...appKeys.filter(k => !(k in uiCs)),
+  ...appPluralKeys.filter(k => !(`${k}.one` in uiCs && `${k}.few` in uiCs && `${k}.many` in uiCs))
+];
+assertTrue(appKeys.length > 50, `js/app.js používá ${appKeys.length} klíčů přes this.tr()`);
+assertTrue(missingApp.length === 0, `Každý klíč z js/app.js existuje v ui/cs.js (chybí: ${missingApp.slice(0, 5).join(' ')})`);
+
 console.log(`\n=== VÝSLEDEK: ${passed} úspěšných, ${failed} neúspěšných ===`);
 if (failed > 0) process.exit(1);

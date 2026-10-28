@@ -6,7 +6,7 @@ import { resolveKinship, invertChain, simplifyChain, getDeadEndTokens, TOKENS, g
 import { parseGedcom, getStepDirection } from './engine/gedcom-parser.js';
 import { getDictionary, languagesRegistry, languageCategories, getLanguageMeta, enabledLanguageCodes, isLanguageEnabled } from './i18n/index.js';
 import { escapeHtml } from './utils/html.js';
-import { applyUiTranslations } from './i18n/ui/index.js';
+import { applyUiTranslations, t as uiT, tp as uiTp } from './i18n/ui/index.js';
 
 // Jazyky, kde starší/mladší sourozenec mění samotné slovo (兄/弟, 형/동생, anh/em…).
 // V ostatních jazycích se tlačítka sloučí do obecného Bratr / Sestra.
@@ -280,7 +280,7 @@ class FamilyCalcApp {
         this.soundEnabled = e.target.checked;
         localStorage.setItem('family_calc_sound', this.soundEnabled ? 'true' : 'false');
         if (this.soundEnabled) this.playClickSound();
-        this.showToast(this.soundEnabled ? 'Zvukové efekty: Zapnuto 🔊' : 'Zvukové efekty: Vypnuto 🔇');
+        this.showToast(this.tr(this.soundEnabled ? 'toast.soundOn' : 'toast.soundOff'));
       });
     }
     if (this.settingHapticToggle) {
@@ -307,7 +307,7 @@ class FamilyCalcApp {
         localStorage.setItem('family_calc_shorten_notify', this.shortenNotifyEnabled ? 'true' : 'false');
         if (this.hapticEnabled) this.triggerHaptic();
         if (!this.shortenNotifyEnabled) this.hideShortenBanner();
-        this.showToast(this.shortenNotifyEnabled ? 'Upozornění na zkrácení: Zapnuto ✂️' : 'Upozornění na zkrácení: Vypnuto 🔕');
+        this.showToast(this.tr(this.shortenNotifyEnabled ? 'toast.shortenOn' : 'toast.shortenOff'));
       });
     }
     if (this.shortenCloseBtn) {
@@ -334,7 +334,7 @@ class FamilyCalcApp {
           this.settingShortenNotifyToggle.checked = false;
         }
         this.hideShortenBanner();
-        this.showToast('Upozornění skryto (lze znovu zapnout v Nastavení ⚙️)');
+        this.showToast(this.tr('toast.bannerHidden'));
       });
     }
     if (this.settingChangeLangBtn) {
@@ -456,7 +456,7 @@ class FamilyCalcApp {
         const accText = this.donateAccNumber.textContent.trim();
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(accText).then(() => {
-            this.showToast('Číslo účtu zkopírováno do schránky 📋');
+            this.showToast(this.tr('toast.ibanCopied'));
           }).catch(() => {
             this.showToast(accText);
           });
@@ -469,7 +469,7 @@ class FamilyCalcApp {
       this.openPlayReviewBtn.addEventListener('click', () => {
         this.triggerHaptic();
         window.open('https://play.google.com/store/apps/details?id=cz.fila73.familycalc', '_blank');
-        this.showToast('Děkujeme za recenzi a podporu! ⭐');
+        this.showToast(this.tr('toast.thanks'));
       });
     }
 
@@ -792,11 +792,7 @@ class FamilyCalcApp {
     }
 
     this.render();
-    this.showToast(
-      this.preferMode === 'own'
-        ? '🔗 Režim: Vlastní rodina (zkracovat cesty)'
-        : '🔀 Režim: Preferovat nevlastní (nezkracovat)'
-    );
+    this.showToast(this.tr(this.preferMode === 'own' ? 'toast.modeOwn' : 'toast.modeStep'));
   }
 
   updatePreferModeUI() {
@@ -808,7 +804,7 @@ class FamilyCalcApp {
       this.iconPreferMode.textContent = isStep ? '🔀' : '🔗';
     }
     if (this.labelPreferMode) {
-      this.labelPreferMode.textContent = isStep ? 'Okliky: Nevlastní' : 'Okliky: Vlastní';
+      this.labelPreferMode.textContent = this.tr(isStep ? 'pref.labelStep' : 'pref.labelOwn');
     }
     if (this.settingPrefOwn && this.settingPrefStep) {
       this.settingPrefOwn.classList.toggle('active', !isStep);
@@ -825,7 +821,7 @@ class FamilyCalcApp {
     const fmt = (arr) => arr.map((t) => dict.labels.tokens[t] || t).join(' ➔ ');
     const beforeStr = fmt(beforeChain);
     const afterStr = afterChain.length > 0 ? fmt(afterChain) : (dict.labels.self || 'JÁ');
-    this.shortenNoticeText.innerHTML = `✂️ Vazba <strong>„${beforeStr}“</strong> byla zkrácena na <strong>„${afterStr}“</strong> (režim Vlastní rodina).`;
+    this.shortenNoticeText.innerHTML = this.tr('shorten.notice', { before: beforeStr, after: afterStr });
     this.shortenNoticeBanner.style.display = 'flex';
   }
 
@@ -878,9 +874,9 @@ class FamilyCalcApp {
     this.updateSoundUI();
     if (this.soundEnabled) {
       this.playClickSound();
-      this.showToast('Zvukové efekty: Zapnuto 🔊');
+      this.showToast(this.tr('toast.soundOn'));
     } else {
-      this.showToast('Zvukové efekty: Vypnuto 🔇');
+      this.showToast(this.tr('toast.soundOff'));
     }
   }
 
@@ -923,7 +919,8 @@ class FamilyCalcApp {
     if (this.settingLangBadge && this.settingLangCurrentDesc) {
       const meta = getLanguageMeta(this.currentLang);
       this.settingLangBadge.textContent = `${meta.flag} ${meta.code.toUpperCase()}`;
-      this.settingLangCurrentDesc.textContent = `${meta.localName} (${meta.czechName})`;
+      const otherName = this.currentLang === 'cs' ? meta.czechName : meta.englishName;
+      this.settingLangCurrentDesc.textContent = otherName && otherName !== meta.localName ? `${meta.localName} (${otherName})` : meta.localName;
     }
   }
 
@@ -1047,7 +1044,7 @@ class FamilyCalcApp {
       empty.style.padding = '24px';
       empty.style.textAlign = 'center';
       empty.style.color = '#71717a';
-      empty.textContent = 'Nenalezen žádný odpovídající jazyk / No matching language found.';
+      empty.textContent = this.tr('lang.noMatch');
       this.langGroupsList.appendChild(empty);
       return;
     }
@@ -1103,10 +1100,16 @@ class FamilyCalcApp {
     this.updateLanguageTrigger();
     this.updateLanguage();
     this.render();
+    if (this.historyList) this.renderHistory();
     this.closeLanguageModal();
     const meta = getLanguageMeta(code);
     this.showToast(`${meta.flag} ${meta.localName}`);
   }
+
+  /** Translate a UI string in the current language. */
+  tr(key, vars) { return uiT(this.currentLang, key, vars); }
+  /** Plural-aware UI translation. */
+  trp(key, n, vars) { return uiTp(this.currentLang, key, n, vars); }
 
   updateLanguage() {
     applyUiTranslations(this.currentLang);
@@ -1266,7 +1269,7 @@ class FamilyCalcApp {
     keyEl.disabled = !enabled;
     keyEl.title = enabled
       ? ''
-      : 'Slepá ulička (návrat do již navštíveného uzlu). Pro nevlastní vztah stiskněte ⇧ Nevlastní.';
+      : this.tr('keys.deadEnd');
     if (!subText) {
       keyEl.textContent = mainText;
     } else {
@@ -1307,7 +1310,7 @@ class FamilyCalcApp {
       // Guard against dead-end backtracking tokens (e.g., via keyboard shortcuts)
       const deadEnds = getDeadEndTokens(this.chain, this.egoGender);
       if (deadEnds.has(token)) {
-        this.showToast('⛔ Slepá ulička (cesta zpět). Pro nevlastní vztah použijte ⇧ Nevlastní.');
+        this.showToast(this.tr('toast.deadEnd'));
         return;
       }
     }
@@ -1377,9 +1380,9 @@ class FamilyCalcApp {
                       this.currentLang === 'es' ? 'Cambiado a modo recíproco' :
                       this.currentLang === 'ja' ? '相互呼称モードに切り替えました' :
                       this.currentLang === 'vi' ? 'Chuyển sang chế độ xưng hô ngược lại' :
-                      this.currentLang === 'sk' ? 'Prepnuté na: Kto som ja pre neho' :
-                      this.currentLang === 'en' ? 'Switched to reciprocal view' :
-                      'Přepnuto na: Kdo jsem já pro něj';
+                      this.currentLang === 'sk' ? this.tr('toast.mutualOn') :
+                      this.currentLang === 'en' ? this.tr('toast.mutualOn') :
+                      this.tr('toast.mutualOn');
     const baseMsg = this.currentLang === 'zh' ? '基础模式' :
                     this.currentLang === 'ko' ? '기본 모드' :
                     this.currentLang === 'ru' ? 'Основной режим' :
@@ -1390,9 +1393,9 @@ class FamilyCalcApp {
                     this.currentLang === 'es' ? 'Modo estándar' :
                     this.currentLang === 'ja' ? '通常モード' :
                     this.currentLang === 'vi' ? 'Chế độ tiêu chuẩn' :
-                    this.currentLang === 'sk' ? 'Základný pohľad' :
-                    this.currentLang === 'en' ? 'Standard view' :
-                    'Základní pohled';
+                    this.currentLang === 'sk' ? this.tr('toast.mutualOff') :
+                    this.currentLang === 'en' ? this.tr('toast.mutualOff') :
+                    this.tr('toast.mutualOff');
     this.showToast(this.isMutualView ? mutualMsg : baseMsg);
   }
 
@@ -1437,10 +1440,10 @@ class FamilyCalcApp {
       const selfResolved = resolveKinship([], this.egoGender, dict, this.preferMode);
       this.renderChainBreadcrumbs(dict);
       this.resultMain.textContent = selfResolved.name;
-      this.metaBadges.innerHTML = '<span class="meta-badge badge-line">📍 Výchozí osoba</span>';
-      if (this.explanationLabel) this.explanationLabel.textContent = 'Vysvětlení:';
-      this.detailExplanation.textContent = 'Výchozí bod rodokmenu. Vyberte příbuzného stiskem kláves níže.';
-      if (this.reciprocalLabel) this.reciprocalLabel.textContent = 'Vzájemně:';
+      this.metaBadges.innerHTML = `<span class="meta-badge badge-line">${this.tr('result.originBadge')}</span>`;
+      if (this.explanationLabel) this.explanationLabel.textContent = dict.labels.explanationLabel + ':';
+      this.detailExplanation.textContent = this.tr('result.originDesc');
+      if (this.reciprocalLabel) this.reciprocalLabel.textContent = dict.labels.reciprocal + ':';
       this.detailReciprocal.textContent = '—';
       this.detailReciprocal.classList.remove('reciprocal-clickable');
       return;
@@ -1471,7 +1474,7 @@ class FamilyCalcApp {
     if (this.isMutualView) {
       const bMutual = document.createElement('span');
       bMutual.className = 'meta-badge badge-mutual-mode';
-      bMutual.innerHTML = `⇄ Vzájemný vztah: <strong>${directResolved.name}</strong> ➔ říká mně`;
+      bMutual.innerHTML = this.tr('result.mutualBadge', { name: directResolved.name });
       this.metaBadges.appendChild(bMutual);
     }
 
@@ -1520,17 +1523,17 @@ class FamilyCalcApp {
 
     // 4. Render Details Box
     if (this.isMutualView) {
-      if (this.explanationLabel) this.explanationLabel.textContent = 'Vysvětlení:';
-      this.detailExplanation.textContent = `Z pohledu ${directResolved.name}: Jste pro něj „${mutualResolved.name}“. ${mutualResolved.description || ''}`;
-      if (this.reciprocalLabel) this.reciprocalLabel.textContent = 'Základní vztah:';
-      this.detailReciprocal.textContent = `${directResolved.name} (kliknutím zpět)`;
-      this.detailReciprocal.title = 'Kliknutím přepneš zpět na základní pohled';
+      if (this.explanationLabel) this.explanationLabel.textContent = dict.labels.explanationLabel + ':';
+      this.detailExplanation.textContent = this.tr('result.mutualExplain', { direct: directResolved.name, mutual: mutualResolved.name, desc: mutualResolved.description || '' });
+      if (this.reciprocalLabel) this.reciprocalLabel.textContent = this.tr('result.basicRelation') + ':';
+      this.detailReciprocal.textContent = this.tr('result.backClick', { name: directResolved.name });
+      this.detailReciprocal.title = this.tr('result.backTitle');
     } else {
-      if (this.explanationLabel) this.explanationLabel.textContent = 'Vysvětlení:';
+      if (this.explanationLabel) this.explanationLabel.textContent = dict.labels.explanationLabel + ':';
       this.detailExplanation.textContent = displayedResolved.description;
-      if (this.reciprocalLabel) this.reciprocalLabel.textContent = 'Vzájemně:';
+      if (this.reciprocalLabel) this.reciprocalLabel.textContent = dict.labels.reciprocal + ':';
       this.detailReciprocal.textContent = mutualResolved.name;
-      this.detailReciprocal.title = 'Kliknutím přepneš na vzájemný vztah (jak mi říká on)';
+      this.detailReciprocal.title = this.tr('result.reciprocalTitle');
     }
     this.detailReciprocal.classList.add('reciprocal-clickable');
 
@@ -1545,7 +1548,7 @@ class FamilyCalcApp {
     const selfItem = document.createElement('span');
     selfItem.className = 'chain-item chain-self';
     selfItem.textContent = dict.labels.self || 'JÁ';
-    selfItem.title = 'Výchozí osoba (proband)';
+    selfItem.title = this.tr('chain.selfTitle');
     selfItem.addEventListener('click', () => this.clearAll());
     this.chainContainer.appendChild(selfItem);
 
@@ -1558,14 +1561,14 @@ class FamilyCalcApp {
       const arrowClass = dir.arrow === '↗' ? 'arrow-up' : dir.arrow === '↘' ? 'arrow-down' : dir.arrow === '↔' ? 'arrow-partner' : 'arrow-level';
       arrow.className = `chain-arrow ${arrowClass}`;
       arrow.textContent = dir.arrow;
-      arrow.title = dir.arrow === '↗' ? 'Předek (+1 generace)' : dir.arrow === '↘' ? 'Potomek (-1 generace)' : dir.arrow === '↔' ? 'Manželský partner' : 'Sourozenec';
+      arrow.title = this.tr(dir.arrow === '↗' ? 'chain.arrowUp' : dir.arrow === '↘' ? 'chain.arrowDown' : dir.arrow === '↔' ? 'chain.arrowPartner' : 'chain.arrowLevel');
       this.chainContainer.appendChild(arrow);
 
       // Token Item
       const item = document.createElement('span');
       item.className = 'chain-item';
       item.textContent = dict.labels.tokens[token] || token;
-      item.title = 'Kliknutím zkrátíš výpočet sem';
+      item.title = this.tr('chain.itemTitle');
       item.addEventListener('click', () => {
         this.triggerHaptic();
         this.chain = this.chain.slice(0, index + 1);
@@ -1592,7 +1595,7 @@ class FamilyCalcApp {
   openDictionary() {
     this.triggerHaptic();
     const dict = getDictionary(this.currentLang);
-    this.dictModalTitle.textContent = `Slovník rodinných vztahů (${dict.name})`;
+    this.dictModalTitle.textContent = this.tr('dict.title', { name: dict.name });
     this.dictSearchInput.value = '';
     this.filterDictionary();
     this.dictModal.classList.add('open');
@@ -1625,7 +1628,7 @@ class FamilyCalcApp {
             ${item.archaic ? `<span class="dict-archaic">📜 ${item.archaic}</span>` : ''}
           </div>
           <div class="dict-desc">${item.description}</div>
-          <div class="dict-path">Vzorec na kalkulačce: ${this.formatKeyPath(key, dict)}</div>
+          <div class="dict-path">${this.tr('dict.formula', { path: this.formatKeyPath(key, dict) })}</div>
         `;
 
         card.addEventListener('click', () => {
@@ -1634,7 +1637,7 @@ class FamilyCalcApp {
           this.isMutualView = false;
           this.closeDictionary();
           this.render();
-          this.showToast(`Načteno: ${item.name}`);
+          this.showToast(this.tr('dict.loaded', { name: item.name }));
         });
 
         this.dictList.appendChild(card);
@@ -1646,7 +1649,7 @@ class FamilyCalcApp {
       empty.style.padding = '24px';
       empty.style.textAlign = 'center';
       empty.style.color = '#71717a';
-      empty.textContent = 'Nenalezen žádný odpovídající výraz.';
+      empty.textContent = this.tr('dict.noMatch');
       this.dictList.appendChild(empty);
     }
   }
@@ -1684,7 +1687,7 @@ class FamilyCalcApp {
             if (this.ttsBtn) this.ttsBtn.classList.remove('speaking');
           }, 3500);
         }
-        this.showToast(`🔊 Čtu: ${resolved.name}`);
+        this.showToast(this.tr('tts.reading', { name: resolved.name }));
         return;
       } catch (e) {
         console.warn('Native Android TTS error, fallback to Web Speech:', e);
@@ -1694,7 +1697,7 @@ class FamilyCalcApp {
     // 2. Web Speech API (pro standardní prohlížeče)
     const synth = typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : this.synth;
     if (!synth) {
-      this.showToast('Hlasová syntéza není tímto prohlížečem podporována');
+      this.showToast(this.tr('tts.unsupported'));
       return;
     }
 
@@ -1711,10 +1714,10 @@ class FamilyCalcApp {
       }
 
       synth.speak(utterance);
-      this.showToast(`🔊 Čtu: ${resolved.name}`);
+      this.showToast(this.tr('tts.reading', { name: resolved.name }));
     } catch (e) {
       console.error('SpeechSynthesis error:', e);
-      this.showToast('Hlasová syntéza se nezdařila');
+      this.showToast(this.tr('tts.failed'));
     }
   }
 
@@ -1727,26 +1730,26 @@ class FamilyCalcApp {
 
     const pathText = this.chain.length > 0
       ? this.formatKeyPath(this.chain.join(','), dict)
-      : (dict.labels.self || 'Já');
+      : (dict.labels.self || this.tr('share.self'));
 
     const text = [
-      '👨‍👩‍👧‍👦 Rodinná kalkulačka (Terms of Kinship)',
+      this.tr('share.title'),
       '━━━━━━━━━━━━━━━━━━━',
-      `🔹 Vztah: Já ➔ ${pathText}`,
-      `🏷️ Výsledek: ${resolved.name}${resolved.archaic ? ` (stč. ${resolved.archaic})` : ''}`,
-      `📖 Popis: ${resolved.description || '—'}`,
+      this.tr('share.relation', { path: pathText }),
+      this.tr('share.result', { name: resolved.name }) + (resolved.archaic ? this.tr('share.archaic', { name: resolved.archaic }) : ''),
+      this.tr('share.desc', { desc: resolved.description || '—' }),
       resolved.consanguinity && resolved.consanguinity.badge ? `🧬 ${resolved.consanguinity.badge}` : null,
       '━━━━━━━━━━━━━━━━━━━',
-      'Vypočteno na Rodinné kalkulačce'
+      this.tr('share.footer')
     ].filter(Boolean).join('\n');
 
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `Rodinná kalkulačka: ${resolved.name}`,
+          title: this.tr('share.shareTitle', { name: resolved.name }),
           text
         });
-        this.showToast('✅ Sdíleno');
+        this.showToast(this.tr('share.shared'));
         return;
       } catch (err) {
         // Fallback to clipboard if share was cancelled or failed
@@ -1756,9 +1759,9 @@ class FamilyCalcApp {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       try {
         await navigator.clipboard.writeText(text);
-        this.showToast('📋 Výsledek zkopírován do schránky!');
+        this.showToast(this.tr('share.copied'));
       } catch (e) {
-        this.showToast('Chyba při kopírování do schránky');
+        this.showToast(this.tr('share.copyFail'));
       }
     } else {
       this.showToast(resolved.name);
@@ -1830,15 +1833,15 @@ class FamilyCalcApp {
       const startP = this.isMutualView ? this.gedcomPathMeta.personB : this.gedcomPathMeta.personA;
       const endP = this.isMutualView ? this.gedcomPathMeta.personA : this.gedcomPathMeta.personB;
       const stepCount = effectiveChain.length;
-      const stepWord = stepCount === 1 ? 'krok' : stepCount < 5 ? 'kroky' : 'kroků';
+      const stepsText = this.trp('steps', stepCount);
 
       const banner = document.createElement('div');
       banner.className = 'tree-source-banner';
       banner.innerHTML = `
         <div class="tree-source-icon">📜</div>
         <div class="tree-source-text">
-          <div class="tree-source-title">Příbuzenská cesta z rodokmenu GEDCOM</div>
-          <div class="tree-source-sub">${startP ? escapeHtml(startP.name) : 'Osoba A'} ➔ ${endP ? escapeHtml(endP.name) : 'Osoba B'} (${stepCount} ${stepWord})</div>
+          <div class="tree-source-title">${this.tr('tree.gedcomTitle')}</div>
+          <div class="tree-source-sub">${startP ? escapeHtml(startP.name) : this.tr('tree.personA')} ➔ ${endP ? escapeHtml(endP.name) : this.tr('tree.personB')} (${stepsText})</div>
         </div>
       `;
       this.treeCanvasContainer.appendChild(banner);
@@ -1855,12 +1858,12 @@ class FamilyCalcApp {
     const egoAvatar = getPersonAvatar(person0, null, !this.isMutualView);
 
     let egoTitle = dict.labels.self || 'Já (proband)';
-    let egoSub = 'Výchozí bod výzkumu (Gen 0)';
+    let egoSub = this.tr('tree.egoSub');
 
     if (person0) {
       egoTitle = person0.name ? escapeHtml(person0.name) : egoTitle;
       const dates = formatPersonDates(person0);
-      const role = this.isMutualView ? 'Tázající se osoba (původní cíl)' : 'Výchozí proband (JÁ)';
+      const role = this.tr(this.isMutualView ? 'tree.roleAsker' : 'tree.roleProband');
       egoSub = dates ? `<span class="tree-node-dates">${dates}</span> · ${role}` : role;
     }
 
@@ -1904,7 +1907,7 @@ class FamilyCalcApp {
       nodeCard.className = `tree-node-card ${isLast ? 'target-node' : ''}`;
 
       let title = isLast ? resolved.name : stepName;
-      let subtitle = isLast ? (resolved.description || '') : `Krok ${idx + 1} v řetězci`;
+      let subtitle = isLast ? (resolved.description || '') : this.tr('tree.stepInChain', { n: idx + 1 });
 
       if (personNode) {
         title = personNode.name ? escapeHtml(personNode.name) : title;
@@ -1913,12 +1916,12 @@ class FamilyCalcApp {
           const relationDesc = resolved.name + (resolved.description ? ` (${resolved.description})` : '');
           subtitle = dates ? `<span class="tree-node-dates">${dates}</span> · ${relationDesc}` : relationDesc;
         } else {
-          subtitle = dates ? `<span class="tree-node-dates">${dates}</span> · Krok ${idx + 1}: ${stepName}` : `Krok ${idx + 1}: ${stepName}`;
+          subtitle = dates ? `<span class="tree-node-dates">${dates}</span> · ${this.tr('tree.stepNamed', { n: idx + 1, name: stepName })}` : this.tr('tree.stepNamed', { n: idx + 1, name: stepName });
         }
       }
 
       const targetTag = isLast
-        ? `<span class="tree-target-tag">🌟 ${this.isMutualView ? 'Říká mně' : 'Cíl výpočtu'}: ${resolved.name}</span>`
+        ? `<span class="tree-target-tag">${this.tr(this.isMutualView ? 'tree.tagMutual' : 'tree.tagTarget', { name: resolved.name })}</span>`
         : '';
 
       nodeCard.innerHTML = `
@@ -1988,13 +1991,13 @@ class FamilyCalcApp {
     let options = [];
 
     if (qType === 'whatIs' && correctItem.description) {
-      questionText = `Jak se nazývá: "${correctItem.description}"?`;
+      questionText = this.tr('quiz.qWhat', { desc: correctItem.description });
       options = [
         { text: correctItem.name, correct: true },
         ...distractors.map((d) => ({ text: d.name, correct: false }))
       ];
     } else {
-      questionText = `Kdo je to "${correctItem.name}"?`;
+      questionText = this.tr('quiz.qWho', { name: correctItem.name });
       options = [
         { text: correctItem.description || correctItem.name, correct: true },
         ...distractors.map((d) => ({ text: d.description || d.name, correct: false }))
@@ -2009,7 +2012,7 @@ class FamilyCalcApp {
       answered: false
     };
 
-    if (this.quizBadge) this.quizBadge.textContent = correctItem.archaic ? '📜 Historický výraz' : 'Otázka';
+    if (this.quizBadge) this.quizBadge.textContent = this.tr(correctItem.archaic ? 'quiz.badgeArchaic' : 'quiz.badgeQuestion');
     if (this.quizQuestion) this.quizQuestion.textContent = questionText;
     if (this.quizFeedback) {
       this.quizFeedback.classList.remove('show');
@@ -2045,7 +2048,7 @@ class FamilyCalcApp {
       this.quizState.streak++;
       btnEl.classList.add('correct');
       if (this.quizFeedback) {
-        this.quizFeedback.textContent = `🎉 Správně! ${correctItem.name} — ${correctItem.description || ''}`;
+        this.quizFeedback.textContent = this.tr('quiz.correct', { name: correctItem.name, desc: correctItem.description || '' });
         this.quizFeedback.classList.add('show');
       }
     } else {
@@ -2059,7 +2062,7 @@ class FamilyCalcApp {
         }
       });
       if (this.quizFeedback) {
-        this.quizFeedback.textContent = `❌ Chyba. Správná odpověď: ${correctItem.name} (${correctItem.description || ''})`;
+        this.quizFeedback.textContent = this.tr('quiz.wrong', { name: correctItem.name, desc: correctItem.description || '' });
         this.quizFeedback.classList.add('show');
       }
     }
@@ -2081,10 +2084,10 @@ class FamilyCalcApp {
 
   updateQuizScoreUI() {
     if (this.quizScoreBadge) {
-      this.quizScoreBadge.textContent = `Skóre: ${this.quizState.score} / ${this.quizState.total}`;
+      this.quizScoreBadge.textContent = this.tr('quiz.score', { score: this.quizState.score, total: this.quizState.total });
     }
     if (this.quizStreakBadge) {
-      this.quizStreakBadge.textContent = `🔥 Série: ${this.quizState.streak}`;
+      this.quizStreakBadge.textContent = this.tr('quiz.streak', { n: this.quizState.streak });
     }
   }
 
@@ -2135,7 +2138,7 @@ class FamilyCalcApp {
     const dict = getDictionary(this.currentLang);
 
     if (this.historyCount) {
-      this.historyCount.textContent = `${this.history.length} výpočtů`;
+      this.historyCount.textContent = this.trp('history.count', this.history.length);
     }
 
     if (this.history.length === 0) {
@@ -2143,7 +2146,7 @@ class FamilyCalcApp {
       empty.style.padding = '24px';
       empty.style.textAlign = 'center';
       empty.style.color = '#71717a';
-      empty.textContent = 'Historie výpočtů je zatím prázdná.';
+      empty.textContent = this.tr('history.empty');
       this.historyList.appendChild(empty);
       return;
     }
@@ -2160,7 +2163,7 @@ class FamilyCalcApp {
           <span class="history-item-result">${escapeHtml(h.resultName)}</span>
           <span class="history-item-time">${timeStr}</span>
         </div>
-        <div class="history-item-chain">Já ➔ ${pathText}</div>
+        <div class="history-item-chain">${this.tr('history.chain', { path: pathText })}</div>
       `;
 
       card.addEventListener('click', () => {
@@ -2169,7 +2172,7 @@ class FamilyCalcApp {
         this.isMutualView = false;
         this.render();
         this.closeHistoryModal();
-        this.showToast(`Obnoveno: ${h.resultName}`);
+        this.showToast(this.tr('history.restored', { name: h.resultName }));
       });
 
       this.historyList.appendChild(card);
@@ -2183,7 +2186,7 @@ class FamilyCalcApp {
       localStorage.removeItem('family_calc_history');
     } catch (e) {}
     this.renderHistory();
-    this.showToast('Historie vymazána');
+    this.showToast(this.tr('history.cleared'));
   }
 
   // === Sandwich Menu Methods ===
@@ -2238,11 +2241,11 @@ class FamilyCalcApp {
     // 2. Header
     ctx.fillStyle = '#a78bfa';
     ctx.font = 'bold 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillText('👨‍👩‍👧‍👦 RODINNÁ KALKULAČKA', 44, 58);
+    ctx.fillText(this.tr('card.header'), 44, 58);
 
     ctx.fillStyle = '#71717a';
     ctx.font = '12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillText('TERMS OF KINSHIP · VÝPOČET RODINNÝCH VZTAHŮ', 44, 76);
+    ctx.fillText(this.tr('card.subHeader'), 44, 76);
 
     // Divider
     ctx.strokeStyle = '#27272a';
@@ -2254,8 +2257,8 @@ class FamilyCalcApp {
 
     // 3. Chain Path
     const pathText = this.chain.length > 0
-      ? `Já ➔ ${this.formatKeyPath(this.chain.join(','), dict)}`
-      : 'Já (výchozí bod)';
+      ? this.tr('history.chain', { path: this.formatKeyPath(this.chain.join(','), dict) })
+      : this.tr('card.self');
     ctx.fillStyle = '#a1a1aa';
     ctx.font = '500 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.fillText(`Vztah: ${pathText}`, 44, 126);
@@ -2270,7 +2273,7 @@ class FamilyCalcApp {
     if (resolved.archaic) {
       ctx.fillStyle = '#fbbf24';
       ctx.font = 'italic 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText(`📜 Staročesky: ${resolved.archaic}`, 44, currentY);
+      ctx.fillText(this.tr('card.archaic', { name: resolved.archaic }), 44, currentY);
       currentY += 32;
     }
 
@@ -2326,7 +2329,7 @@ class FamilyCalcApp {
     // 6. Footer
     ctx.fillStyle = '#52525b';
     ctx.font = '12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillText('Vypočteno rodinnou kalkulačkou dle NOZ ČR (zákon č. 89/2012 Sb.)', 44, height - 36);
+    ctx.fillText(this.tr('card.footer'), 44, height - 36);
 
     // Trigger download
     canvas.toBlob((blob) => {
@@ -2338,7 +2341,7 @@ class FamilyCalcApp {
       link.href = url;
       link.click();
       URL.revokeObjectURL(url);
-      this.showToast('🖼️ Kartička stažena jako PNG!');
+      this.showToast(this.tr('card.saved'));
     }, 'image/png');
   }
 
@@ -2348,25 +2351,23 @@ class FamilyCalcApp {
     const dict = getDictionary(this.currentLang);
     const activeChain = this.isMutualView ? invertChain(this.chain, this.egoGender, this.preferMode) : this.chain;
     const resolved = resolveKinship(activeChain, this.getActiveSpeakerGender(), dict, this.preferMode);
-    const inh = resolved.inheritance || { classNumber: null, class: null, title: 'Mimo zákonnou posloupnost', description: 'Není v 1.–6. dědické třídě.', badge: 'Mimo dědické třídy' };
+    const inh = resolved.inheritance || { classNumber: null, class: null, title: this.tr('legal.outOfLine.title'), description: this.tr('legal.outOfLine.desc'), badge: this.tr('legal.outOfLine.badge') };
     const inhClassNum = inh.classNumber ?? inh.class;
 
-    const classesInfo = [
-      { num: 1, title: '1. dědická třída (§ 1635 NOZ)', who: 'Děti zůstavitele a manžel/partner', share: 'Každý rovným dílem. Nedědí-li dítě, podíl připadá jeho dětem (vnukům).' },
-      { num: 2, title: '2. dědická třída (§ 1636 NOZ)', who: 'Manžel/partner, rodiče a spolužijící osoby', share: 'Manžel vždy nejméně polovinu pozůstalosti.' },
-      { num: 3, title: '3. dědická třída (§ 1637 NOZ)', who: 'Sourozenci zůstavitele a spolužijící osoby', share: 'Rovným dílem. Nedědí-li sourozenec, nastupují jeho děti (synovci/neteře).' },
-      { num: 4, title: '4. dědická třída (§ 1638 NOZ)', who: 'Prarodiče zůstavitele', share: 'Každý dědí rovným dílem.' },
-      { num: 5, title: '5. dědická třída (§ 1639 NOZ)', who: 'Prarodiče rodičů zůstavitele (praprarodiče)', share: 'Polovina připadá prarodičům otce, polovina prarodičům matky.' },
-      { num: 6, title: '6. dědická třída (§ 1640 NOZ)', who: 'Děti dětí sourozenců (prasynovci/praneteře) a děti prarodičů (strýcové a tety)', share: 'Pokud strýc/teta nedědí, jejich děti (bratranci/sestřenice).' }
-    ];
+    const classesInfo = [1, 2, 3, 4, 5, 6].map((num) => ({
+      num,
+      title: this.tr(`legal.inh.${num}.title`),
+      who: this.tr(`legal.inh.${num}.who`),
+      share: this.tr(`legal.inh.${num}.share`)
+    }));
 
     let html = `
       <div class="legal-summary-card">
         <div class="legal-summary-badge ${inhClassNum ? 'highlight' : ''}">${inh.badge}</div>
-        <div class="legal-summary-title">Aktuální vztah: <strong>${resolved.name}</strong></div>
+        <div class="legal-summary-title">${this.tr('legal.inh.currentRelation', { name: resolved.name })}</div>
         <div class="legal-summary-desc">${inh.description}</div>
       </div>
-      <h3 style="margin: 16px 0 8px; font-size: 15px; color: var(--text-secondary);">Zákonná posloupnost podle občanského zákoníku:</h3>
+      <h3 style="margin: 16px 0 8px; font-size: 15px; color: var(--text-secondary);">${this.tr('legal.inh.heading')}</h3>
       <div class="inheritance-classes-list">
     `;
 
@@ -2377,10 +2378,10 @@ class FamilyCalcApp {
           <div class="class-card-header">
             <span class="class-num">${c.num}.</span>
             <strong>${c.title}</strong>
-            ${isCurrent ? '<span class="class-match-tag">🌟 Váš výpočet</span>' : ''}
+            ${isCurrent ? `<span class="class-match-tag">${this.tr('legal.inh.yourCalc')}</span>` : ''}
           </div>
-          <div class="class-card-who"><strong>Kdo dědí:</strong> ${c.who}</div>
-          <div class="class-card-share"><strong>Pravidlo:</strong> ${c.share}</div>
+          <div class="class-card-who">${this.tr('legal.inh.whoLabel', { text: c.who })}</div>
+          <div class="class-card-share">${this.tr('legal.inh.ruleLabel', { text: c.share })}</div>
         </div>
       `;
     });
@@ -2400,20 +2401,20 @@ class FamilyCalcApp {
     const dict = getDictionary(this.currentLang);
     const activeChain = this.isMutualView ? invertChain(this.chain, this.egoGender, this.preferMode) : this.chain;
     const resolved = resolveKinship(activeChain, this.getActiveSpeakerGender(), dict, this.preferMode);
-    const imp = resolved.marriageImpediment || { allowed: true, reason: 'Příbuzenský vztah nebrání uzavření manželství.', badge: 'Sňatek možný' };
+    const imp = resolved.marriageImpediment || { allowed: true, reason: this.tr('legal.imp.allowedReason'), badge: this.tr('legal.imp.allowedBadge') };
 
     let html = `
       <div class="legal-summary-card ${imp.allowed ? 'allowed' : 'blocked'}">
         <div class="legal-summary-badge ${imp.allowed ? 'badge-impediment-allowed' : 'badge-impediment-blocked'}">${imp.badge}</div>
-        <div class="legal-summary-title">Vztah: <strong>${resolved.name}</strong></div>
+        <div class="legal-summary-title">${this.tr('legal.imp.relation', { name: resolved.name })}</div>
         <div class="legal-summary-desc">${imp.reason}</div>
       </div>
 
       <div class="law-article-box" style="margin-top: 16px; padding: 14px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; font-size: 13px; line-height: 1.6; color: var(--text-secondary);">
-        <strong style="color: var(--text-primary); display: block; margin-bottom: 6px;">📜 § 675 Občanského zákoníku (zákon č. 89/2012 Sb.):</strong>
-        <em>„Manželství nemůže být uzavřeno mezi předky a potomky, ani mezi sourozenci; totéž platí o osobách, jejichž příbuzenství vzniklo osvojením.“</em>
+        <strong style="color: var(--text-primary); display: block; margin-bottom: 6px;">${this.tr('legal.imp.articleTitle')}</strong>
+        <em>${this.tr('legal.imp.articleQuote')}</em>
         <div style="margin-top: 10px; color: #a1a1aa;">
-          💡 <strong>Zajímavost z české genealogie a práva:</strong> Mezi bratrancem a sestřenicí (4. stupeň pobočné linie), stejně jako mezi strýcem a neteří (3. stupeň pobočné linie) <u>není sňatek zákonem zakázán</u>, jelikož se nejedná o linii přímou ani sourozence.
+          ${this.tr('legal.imp.curiosity')}
         </div>
       </div>
     `;
@@ -2441,7 +2442,7 @@ class FamilyCalcApp {
   startVoiceRecognition() {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRecognition) {
-      this.voiceStatusText.textContent = 'Váš prohlížeč nepodporuje Web Speech API.';
+      this.voiceStatusText.textContent = this.tr('voice.unsupported');
       return;
     }
 
@@ -2450,12 +2451,13 @@ class FamilyCalcApp {
     }
 
     this.recognition = new SpeechRecognition();
-    this.recognition.lang = 'cs-CZ';
+    this.recognition.lang = { cs: 'cs-CZ', sk: 'sk-SK', en: 'en-US' }[this.currentLang] || 'cs-CZ';
     this.recognition.continuous = false;
     this.recognition.interimResults = true;
 
     this.voiceMicCircle.classList.add('listening');
-    this.voiceStatusText.textContent = 'Poslouchám... Mluvte (např. otec sestra syn)';
+    const listeningText = this.tr('voice.listening');
+    this.voiceStatusText.textContent = listeningText;
 
     this.recognition.onresult = (event) => {
       const transcript = Array.from(event.results)
@@ -2472,13 +2474,13 @@ class FamilyCalcApp {
 
     this.recognition.onerror = (event) => {
       this.voiceMicCircle.classList.remove('listening');
-      this.voiceStatusText.textContent = `Chyba rozpoznávání: ${event.error}`;
+      this.voiceStatusText.textContent = this.tr('voice.error', { error: event.error });
     };
 
     this.recognition.onend = () => {
       this.voiceMicCircle.classList.remove('listening');
-      if (this.voiceStatusText.textContent.includes('Poslouchám')) {
-        this.voiceStatusText.textContent = 'Zadávání dokončeno. Klepněte na mikrofon pro nový poslech.';
+      if (this.voiceStatusText.textContent === listeningText) {
+        this.voiceStatusText.textContent = this.tr('voice.done');
       }
     };
 
@@ -2507,6 +2509,17 @@ class FamilyCalcApp {
       'macecha': TOKENS.STEP_MOTHER, 'otčím': TOKENS.STEP_FATHER,
       'nevlastní bratr': TOKENS.STEP_BROTHER, 'nevlastní sestra': TOKENS.STEP_SISTER,
       'kmotr': TOKENS.GOD_FATHER, 'kmotra': TOKENS.GOD_MOTHER,
+      // Slovak
+      'brat': TOKENS.BROTHER, 'mama': TOKENS.MOTHER, 'macocha': TOKENS.STEP_MOTHER, 'otčim': TOKENS.STEP_FATHER,
+      'nevlastný brat': TOKENS.STEP_BROTHER, 'nevlastná sestra': TOKENS.STEP_SISTER,
+      'dcéra': TOKENS.DAUGHTER, 'ocko': TOKENS.FATHER, 'mamka': TOKENS.MOTHER,
+      'dedo': [TOKENS.FATHER, TOKENS.FATHER], 'babka': [TOKENS.FATHER, TOKENS.MOTHER], 'stará mama': [TOKENS.FATHER, TOKENS.MOTHER],
+      'strýko': [TOKENS.FATHER, TOKENS.BROTHER], 'sesternica': [TOKENS.FATHER, TOKENS.BROTHER, TOKENS.DAUGHTER],
+      // English
+      'grandfather': [TOKENS.FATHER, TOKENS.FATHER], 'grandmother': [TOKENS.FATHER, TOKENS.MOTHER],
+      'uncle': [TOKENS.FATHER, TOKENS.BROTHER], 'aunt': [TOKENS.FATHER, TOKENS.SISTER],
+      'step brother': TOKENS.STEP_BROTHER, 'step sister': TOKENS.STEP_SISTER,
+      'stepfather': TOKENS.STEP_FATHER, 'stepmother': TOKENS.STEP_MOTHER,
       'děda': [TOKENS.FATHER, TOKENS.FATHER], 'babička': [TOKENS.FATHER, TOKENS.MOTHER],
       'strýc': [TOKENS.FATHER, TOKENS.BROTHER], 'teta': [TOKENS.FATHER, TOKENS.SISTER],
       'bratranec': [TOKENS.FATHER, TOKENS.BROTHER, TOKENS.SON], 'sestřenice': [TOKENS.FATHER, TOKENS.BROTHER, TOKENS.DAUGHTER]
@@ -2535,10 +2548,10 @@ class FamilyCalcApp {
     if (addedTokens.length > 0) {
       this.chain.push(...addedTokens);
       this.render();
-      this.showToast(`Hlasem přidáno: ${addedTokens.length} vztahů`);
+      this.showToast(this.tr('voice.added', { n: addedTokens.length }));
       setTimeout(() => this.closeVoiceModal(), 1200);
     } else {
-      this.voiceStatusText.textContent = 'Nerozpoznán žádný známý rodinný výraz. Zkuste to znovu.';
+      this.voiceStatusText.textContent = this.tr('voice.unknown');
     }
   }
 
@@ -2547,21 +2560,21 @@ class FamilyCalcApp {
     this.triggerHaptic();
 
     const commonRel = [
-      { label: 'Otec', chain: [TOKENS.FATHER] },
-      { label: 'Matka', chain: [TOKENS.MOTHER] },
-      { label: 'Bratr', chain: [TOKENS.BROTHER] },
-      { label: 'Sestra', chain: [TOKENS.SISTER] },
-      { label: 'Syn', chain: [TOKENS.SON] },
-      { label: 'Dcera', chain: [TOKENS.DAUGHTER] },
-      { label: 'Dědeček (otec otce)', chain: [TOKENS.FATHER, TOKENS.FATHER] },
-      { label: 'Babička (matka otce)', chain: [TOKENS.FATHER, TOKENS.MOTHER] },
-      { label: 'Strýc (bratr otce)', chain: [TOKENS.FATHER, TOKENS.BROTHER] },
-      { label: 'Teta (sestra matky)', chain: [TOKENS.MOTHER, TOKENS.SISTER] },
-      { label: 'Bratranec (syn strýce)', chain: [TOKENS.FATHER, TOKENS.BROTHER, TOKENS.SON] },
-      { label: 'Sestřenice (dcera tety)', chain: [TOKENS.MOTHER, TOKENS.SISTER, TOKENS.DAUGHTER] },
-      { label: 'Vnuk (syn syna)', chain: [TOKENS.SON, TOKENS.SON] },
-      { label: 'Vnučka (dcera dcery)', chain: [TOKENS.DAUGHTER, TOKENS.DAUGHTER] },
-      { label: 'Aktuální kalkulačka', chain: this.chain.length > 0 ? [...this.chain] : null }
+      { label: this.tr('compare.father'), chain: [TOKENS.FATHER] },
+      { label: this.tr('compare.mother'), chain: [TOKENS.MOTHER] },
+      { label: this.tr('compare.brother'), chain: [TOKENS.BROTHER] },
+      { label: this.tr('compare.sister'), chain: [TOKENS.SISTER] },
+      { label: this.tr('compare.son'), chain: [TOKENS.SON] },
+      { label: this.tr('compare.daughter'), chain: [TOKENS.DAUGHTER] },
+      { label: this.tr('compare.grandfather'), chain: [TOKENS.FATHER, TOKENS.FATHER] },
+      { label: this.tr('compare.grandmother'), chain: [TOKENS.FATHER, TOKENS.MOTHER] },
+      { label: this.tr('compare.uncle'), chain: [TOKENS.FATHER, TOKENS.BROTHER] },
+      { label: this.tr('compare.aunt'), chain: [TOKENS.MOTHER, TOKENS.SISTER] },
+      { label: this.tr('compare.cousinM'), chain: [TOKENS.FATHER, TOKENS.BROTHER, TOKENS.SON] },
+      { label: this.tr('compare.cousinF'), chain: [TOKENS.MOTHER, TOKENS.SISTER, TOKENS.DAUGHTER] },
+      { label: this.tr('compare.grandson'), chain: [TOKENS.SON, TOKENS.SON] },
+      { label: this.tr('compare.granddaughter'), chain: [TOKENS.DAUGHTER, TOKENS.DAUGHTER] },
+      { label: this.tr('compare.current'), chain: this.chain.length > 0 ? [...this.chain] : null }
     ].filter((r) => r.chain !== null);
 
     const renderOptions = (selectEl, defaultIdx) => {
@@ -2602,11 +2615,11 @@ class FamilyCalcApp {
     const nameA = this.comparePersonA.options[this.comparePersonA.selectedIndex].text;
     const nameB = this.comparePersonB.options[this.comparePersonB.selectedIndex].text;
 
-    this.compareResultTitle.textContent = `${nameB} je pro ${nameA}:`;
+    this.compareResultTitle.textContent = this.tr('compare.isFor', { b: nameB, a: nameA });
     this.compareResultDesc.innerHTML = `
       <div style="font-size: 24px; font-weight: 700; color: #fff; margin: 8px 0;">${resolved.name}</div>
       <div style="font-size: 14px; color: var(--text-secondary);">${resolved.description || ''}</div>
-      <div style="margin-top: 8px; font-size: 13px; color: #a78bfa;">🔗 Propojení přes rodokmen: ${invA.map((t) => dict.labels.tokens[t] || t).join(' ➔ ')} ➔ ${chainB.map((t) => dict.labels.tokens[t] || t).join(' ➔ ')}</div>
+      <div style="margin-top: 8px; font-size: 13px; color: #a78bfa;">${this.tr('compare.link', { path: `${invA.map((t) => dict.labels.tokens[t] || t).join(' ➔ ')} ➔ ${chainB.map((t) => dict.labels.tokens[t] || t).join(' ➔ ')}` })}</div>
     `;
     this.compareResultCard.style.display = 'block';
   }
@@ -2753,23 +2766,24 @@ class FamilyCalcApp {
 1 CHIL @I12@
 0 TRLR
 `;
-    this.loadGedcomText(SAMPLE_GEDCOM, 'Ukázkový rodokmen Novákovi (4 generace)');
+    this.loadGedcomText(SAMPLE_GEDCOM, this.tr('gedcom.sampleName'));
   }
 
   loadGedcomText(text, sourceName) {
     try {
       const parsed = parseGedcom(text);
       if (parsed.individuals.size === 0) {
-        this.gedcomStatusBox.textContent = `V souboru ${sourceName} nebyly nalezeny žádné osoby.`;
+        this.gedcomStatusBox.textContent = this.tr('gedcom.noPersons', { name: sourceName });
         return;
       }
       this.activeGedcom = parsed;
       const list = parsed.getIndividualList();
 
-      this.gedcomStatusBox.innerHTML = `
-        <strong style="color: #10b981;">✓ Úspěšně načteno:</strong> ${escapeHtml(sourceName)}<br>
-        Celkem <strong>${parsed.individuals.size}</strong> osob v <strong>${parsed.families.size}</strong> rodinách.
-      `;
+      this.gedcomStatusBox.innerHTML = this.tr('gedcom.loadedHtml', {
+        name: escapeHtml(sourceName),
+        persons: parsed.individuals.size,
+        families: parsed.families.size
+      });
 
       const fillSelect = (selectEl, defaultId) => {
         selectEl.innerHTML = '';
@@ -2790,9 +2804,9 @@ class FamilyCalcApp {
 
       this.gedcomSelectSection.style.display = 'flex';
       this.gedcomResultCard.style.display = 'none';
-      this.showToast(`Rodokmen načten: ${parsed.individuals.size} osob`);
+      this.showToast(this.tr('gedcom.loadedToast', { n: parsed.individuals.size }));
     } catch (err) {
-      this.gedcomStatusBox.textContent = `Chyba při čtení souboru: ${err.message}`;
+      this.gedcomStatusBox.textContent = this.tr('gedcom.readError', { error: err.message });
     }
   }
 
@@ -2810,8 +2824,8 @@ class FamilyCalcApp {
     const pathResult = this.activeGedcom.findKinshipChain(idA, idB);
 
     if (pathResult.error || !pathResult.chain) {
-      this.gedcomResultTitle.textContent = `${personB.name} a ${personA.name}`;
-      this.gedcomResultDesc.innerHTML = `<span style="color: #ef4444;">${escapeHtml(pathResult.error || 'Nepropojeno')}</span>`;
+      this.gedcomResultTitle.textContent = this.tr('gedcom.pair', { b: personB.name, a: personA.name });
+      this.gedcomResultDesc.innerHTML = `<span style="color: #ef4444;">${escapeHtml(this.tr('gedcom.notConnected'))}</span>`;
       this.transferGedcomBtn.style.display = 'none';
       if (this.viewGedcomTreeBtn) this.viewGedcomTreeBtn.style.display = 'none';
       this.gedcomResultCard.style.display = 'block';
@@ -2847,7 +2861,7 @@ class FamilyCalcApp {
 
       let disambig = '';
       if (p && nameCounts[p.name] > 1 && !years) {
-        disambig = i === 1 ? ' (starší)' : ' (mladší)';
+        disambig = this.tr(i === 1 ? 'gedcom.older' : 'gedcom.younger');
       }
 
       const pDisplayName = escapeHtml(p ? `${p.name}${years}${disambig}` : pathResult.pathPersons[i]);
@@ -2872,12 +2886,11 @@ class FamilyCalcApp {
       }
     }
 
-    const stepWord = pathResult.chain.length === 1 ? 'krok' : pathResult.chain.length < 5 ? 'kroky' : 'kroků';
-    this.gedcomResultTitle.textContent = `${personB.name} je pro ${personA.name}:`;
+    this.gedcomResultTitle.textContent = this.tr('gedcom.isFor', { b: personB.name, a: personA.name });
     this.gedcomResultDesc.innerHTML = `
       <div style="font-size: 24px; font-weight: 700; color: #fff; margin: 8px 0;">${resolved.name}</div>
       <div style="font-size: 14px; color: var(--text-secondary); margin-bottom: 8px;">${resolved.description || ''}</div>
-      <div style="font-size: 12px; color: #a78bfa; font-weight: 600; margin-bottom: 4px;">🔗 Genealogická cesta (${pathResult.chain.length} ${stepWord}):</div>
+      <div style="font-size: 12px; color: #a78bfa; font-weight: 600; margin-bottom: 4px;">${this.tr('gedcom.pathHeading', { steps: this.trp('steps', pathResult.chain.length) })}</div>
       <div class="gedcom-path-flow">${pathHtmlParts.join('')}</div>
       <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
         ${resolved.consanguinity && resolved.consanguinity.badge ? `<span class="meta-badge badge-consanguinity">${resolved.consanguinity.badge}</span>` : ''}
@@ -2909,7 +2922,7 @@ class FamilyCalcApp {
     this.updateGenderUI();
     this.closeGedcomModal();
     this.render();
-    this.showToast(`Přeneseno do kalkulačky: ${this.gedcomKinshipResult.resolved.name}`);
+    this.showToast(this.tr('gedcom.transferred', { name: this.gedcomKinshipResult.resolved.name }));
   }
 }
 
