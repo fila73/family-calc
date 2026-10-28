@@ -52,7 +52,7 @@ export const dictionaries = {
   id
 };
 
-export { languagesRegistry, languageCategories, getLanguageMeta } from './languages.js';
+export { languagesRegistry, languageCategories, getLanguageMeta, enabledLanguageCodes, isLanguageEnabled } from './languages.js';
 
 export function getDictionary(langCode = 'cs') {
   return dictionaries[langCode] || dictionaries.cs;

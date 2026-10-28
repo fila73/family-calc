@@ -1,7 +1,7 @@
 {
   "name": "Rodinná kalkulačka (Terms of Kinship)",
   "short_name": "FamilyCalc",
-  "description": "Kalkulačka příbuzenských vztahů v češtině, angličtině, čínštině a slovenštině",
+  "description": "Kalkulačka příbuzenských vztahů v češtině, slovenštině a angličtině",
   "start_url": "./index.html",
   "display": "fullscreen",
   "background_color": "#000000",

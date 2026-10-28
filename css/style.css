@@ -818,6 +818,17 @@ body.is-mobile-device .app-wrapper {
   margin-top: 2px;
 }
 
+/* Sloučené sourozenecké klávesy (jazyky bez rozlišení starší/mladší) */
+.keypad.siblings-merged #keyBrotherYoung,
+.keypad.siblings-merged #keySisterYoung {
+  display: none;
+}
+
+.keypad.siblings-merged #keyBrotherOld,
+.keypad.siblings-merged #keySisterOld {
+  grid-column: span 2;
+}
+
 /* Clear Key (C) */
 .key-clear {
   color: #ff9800;

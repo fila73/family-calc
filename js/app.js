@@ -4,15 +4,20 @@
 
 import { resolveKinship, invertChain, simplifyChain, getDeadEndTokens, TOKENS, getTokenGender } from './engine/kinship-engine.js';
 import { parseGedcom, getStepDirection } from './engine/gedcom-parser.js';
-import { getDictionary, languagesRegistry, languageCategories, getLanguageMeta } from './i18n/index.js';
+import { getDictionary, languagesRegistry, languageCategories, getLanguageMeta, enabledLanguageCodes, isLanguageEnabled } from './i18n/index.js';
 import { escapeHtml } from './utils/html.js';
+
+// Jazyky, kde starší/mladší sourozenec mění samotné slovo (兄/弟, 형/동생, anh/em…).
+// V ostatních jazycích se tlačítka sloučí do obecného Bratr / Sestra.
+const AGE_SIBLING_LANGS = new Set(['zh', 'ja', 'ko', 'vi', 'hu', 'tr', 'hi', 'id']);
 
 class FamilyCalcApp {
   constructor() {
     this.chain = [];
     this.egoGender = localStorage.getItem('ego_gender') || 'm';
     if (this.egoGender === 'w') this.egoGender = 'f';
-    this.currentLang = localStorage.getItem('lang_code') || 'cs';
+    const savedLang = localStorage.getItem('lang_code');
+    this.currentLang = isLanguageEnabled(savedLang) ? savedLang : 'cs';
     this.isMutualView = false;
     this.modifier = null; // null | 'step' | 'god'
     this.preferMode = localStorage.getItem('family_calc_prefer_mode') || 'own'; // 'own' | 'step'
@@ -623,9 +628,9 @@ class FamilyCalcApp {
     this.keySon.addEventListener('click', () => this.addToken(TOKENS.SON));
     this.keyDaughter.addEventListener('click', () => this.addToken(TOKENS.DAUGHTER));
 
-    this.keyBrotherOld.addEventListener('click', () => this.addToken(TOKENS.OLDER_BROTHER));
+    this.keyBrotherOld.addEventListener('click', () => this.addToken(this.siblingsMerged ? TOKENS.BROTHER : TOKENS.OLDER_BROTHER));
     this.keyBrotherYoung.addEventListener('click', () => this.addToken(TOKENS.YOUNGER_BROTHER));
-    this.keySisterOld.addEventListener('click', () => this.addToken(TOKENS.OLDER_SISTER));
+    this.keySisterOld.addEventListener('click', () => this.addToken(this.siblingsMerged ? TOKENS.SISTER : TOKENS.OLDER_SISTER));
     this.keySisterYoung.addEventListener('click', () => this.addToken(TOKENS.YOUNGER_SISTER));
 
     this.keyMutual.addEventListener('click', () => this.toggleMutual());
@@ -709,6 +714,10 @@ class FamilyCalcApp {
         this.addToken(TOKENS.SON);
       } else if (key === 'd' || key === 'D') {
         this.addToken(TOKENS.DAUGHTER);
+      } else if ((key === 'b' || key === 'B') && this.siblingsMerged) {
+        this.addToken(TOKENS.BROTHER);
+      } else if ((key === 'x' || key === 'X') && this.siblingsMerged) {
+        this.addToken(TOKENS.SISTER);
       } else if (key === 'b') {
         this.addToken(TOKENS.OLDER_BROTHER);
       } else if (key === 'B') {
@@ -939,13 +948,14 @@ class FamilyCalcApp {
   loadRecentLangs() {
     try {
       const saved = JSON.parse(localStorage.getItem('family_calc_recent_langs'));
-      if (Array.isArray(saved) && saved.length > 0) {
-        return saved;
+      const enabled = Array.isArray(saved) ? saved.filter(isLanguageEnabled) : [];
+      if (enabled.length > 0) {
+        return enabled;
       }
     } catch (e) {
       // ignore
     }
-    return ['cs', 'sk', 'en', 'de'];
+    return [...enabledLanguageCodes];
   }
 
   saveRecentLang(code) {
@@ -1016,6 +1026,7 @@ class FamilyCalcApp {
     let totalMatches = 0;
 
     languagesRegistry.forEach((lang) => {
+      if (!isLanguageEnabled(lang.code)) return;
       const matchCode = lang.code.toLowerCase().includes(query);
       const matchCzech = lang.czechName && lang.czechName.toLowerCase().includes(query);
       const matchEnglish = lang.englishName && lang.englishName.toLowerCase().includes(query);
@@ -1187,6 +1198,18 @@ class FamilyCalcApp {
       sisYoungMain = 'Sis'; sisYoungSub = 'younger';
     }
 
+    // Sloučení tlačítek starší/mladší do jednoho Bratr / Sestra (jazyky bez rozlišení věku)
+    this.siblingsMerged = !AGE_SIBLING_LANGS.has(this.currentLang);
+    this.keypad.classList.toggle('siblings-merged', this.siblingsMerged);
+    if (this.siblingsMerged) {
+      broOldMain = t.b || broOldMain;
+      sisOldMain = t.z || sisOldMain;
+      broOldSub = '';
+      sisOldSub = '';
+    }
+    this.keyBrotherOld.setAttribute('aria-label', broOldSub ? `${broOldMain} ${broOldSub}` : broOldMain);
+    this.keySisterOld.setAttribute('aria-label', sisOldSub ? `${sisOldMain} ${sisOldSub}` : sisOldMain);
+
     if (this.modifier === 'step') {
       // Shifted / Step labels:
       // Main text: modified term (Macecha, Otčím, Pastorek...)
@@ -1225,9 +1248,9 @@ class FamilyCalcApp {
       this.setKeyContent(this.keySon, t.s, '', !deadEnds.has(TOKENS.SON));
       this.setKeyContent(this.keyDaughter, t.d, '', !deadEnds.has(TOKENS.DAUGHTER));
 
-      this.setKeyContent(this.keyBrotherOld, broOldMain, broOldSub, !deadEnds.has(TOKENS.OLDER_BROTHER));
+      this.setKeyContent(this.keyBrotherOld, broOldMain, broOldSub, !deadEnds.has(this.siblingsMerged ? TOKENS.BROTHER : TOKENS.OLDER_BROTHER));
       this.setKeyContent(this.keyBrotherYoung, broYoungMain, broYoungSub, !deadEnds.has(TOKENS.YOUNGER_BROTHER));
-      this.setKeyContent(this.keySisterOld, sisOldMain, sisOldSub, !deadEnds.has(TOKENS.OLDER_SISTER));
+      this.setKeyContent(this.keySisterOld, sisOldMain, sisOldSub, !deadEnds.has(this.siblingsMerged ? TOKENS.SISTER : TOKENS.OLDER_SISTER));
       this.setKeyContent(this.keySisterYoung, sisYoungMain, sisYoungSub, !deadEnds.has(TOKENS.YOUNGER_SISTER));
     }
 

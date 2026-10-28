@@ -53,6 +53,14 @@ export const languagesRegistry = [
   { code: 'id', label: 'Bahasa Indonesia', czechName: 'Indonéština', englishName: 'Indonesian', localName: 'Bahasa Indonesia', flag: '🇮🇩', group: 'southeast_asian' }
 ];
 
+// Jazyky nabízené v aplikaci. Ostatní překlady zůstávají v repu, ale jsou skryté,
+// dokud nebudou kompletní.
+export const enabledLanguageCodes = ['cs', 'sk', 'en'];
+
+export function isLanguageEnabled(code) {
+  return enabledLanguageCodes.includes(code);
+}
+
 export function getLanguageMeta(code) {
   return languagesRegistry.find((l) => l.code === code) || languagesRegistry[0];
 }
