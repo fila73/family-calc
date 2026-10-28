@@ -28,8 +28,9 @@ const server = http.createServer((req, res) => {
 
   const filePath = path.join(__dirname, reqPath);
 
-  // Security check: stay within workspace
-  if (!filePath.startsWith(__dirname)) {
+  // Security check: stay within workspace (also rejects sibling dirs like family-calc-x)
+  const relPath = path.relative(__dirname, filePath);
+  if (relPath.startsWith('..') || path.isAbsolute(relPath)) {
     res.writeHead(403);
     res.end('Forbidden');
     return;

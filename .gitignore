@@ -14,3 +14,6 @@ Thumbs.db
 google-play/
 *.pdf
 *.ged
+
+# Claude Code agent worktrees
+.claude/worktrees/
