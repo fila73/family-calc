@@ -608,6 +608,8 @@ export function calculateGeneration(chain) {
 
 /**
  * Vypočte biologický / právní stupeň příbuzenství a odhad sdílené DNA
+ * Každý výsledek nese strojově čitelné `code` (+ `params`); české texty (badge, title, ...) jsou zachovány
+ * jako legacy pole, UI je překládá přes klíče engine.<code>.* v js/i18n/ui.
  */
 export function calculateConsanguinity(chain) {
   if (!chain || chain.length === 0) {
@@ -615,7 +617,8 @@ export function calculateConsanguinity(chain) {
       degree: 0,
       dnaPercent: 100,
       type: 'self',
-      badge: '🧬 100% DNA (shodná osoba)'
+      badge: '🧬 100% DNA (shodná osoba)',
+      code: 'dna.self'
     };
   }
 
@@ -627,7 +630,8 @@ export function calculateConsanguinity(chain) {
       degree: null,
       dnaPercent: 0,
       type: 'spiritual',
-      badge: '✝ Kmotrovství (duchovní svazek)'
+      badge: '✝ Kmotrovství (duchovní svazek)',
+      code: 'dna.spiritual'
     };
   }
 
@@ -639,14 +643,17 @@ export function calculateConsanguinity(chain) {
         degree: 2,
         dnaPercent: 25,
         type: 'half_blood',
-        badge: '🧬 ~25% DNA · 2. stupeň (polorodý sourozenec)'
+        badge: '🧬 ~25% DNA · 2. stupeň (polorodý sourozenec)',
+      code: 'dna.halfSibling',
+      params: { dna: 25, degree: 2 }
       };
     }
     return {
       degree: null,
       dnaPercent: 0,
       type: 'affinity',
-      badge: '💍 Sešvagření (afinitní vztah)'
+      badge: '💍 Sešvagření (afinitní vztah)',
+      code: 'dna.affinity'
     };
   }
 
@@ -661,7 +668,9 @@ export function calculateConsanguinity(chain) {
       degree,
       dnaPercent: dna,
       type: 'direct',
-      badge: `🧬 ~${dna}% DNA · ${degree}. stupeň (přímá linie)`
+      badge: `🧬 ~${dna}% DNA · ${degree}. stupeň (přímá linie)`,
+      code: 'dna.direct',
+      params: { dna, degree }
     };
   }
 
@@ -671,7 +680,9 @@ export function calculateConsanguinity(chain) {
       degree: 2,
       dnaPercent: 50,
       type: 'sibling',
-      badge: '🧬 ~50% DNA · 2. stupeň (plnorodý sourozenec)'
+      badge: '🧬 ~50% DNA · 2. stupeň (plnorodý sourozenec)',
+      code: 'dna.sibling',
+      params: { dna: 50, degree: 2 }
     };
   }
 
@@ -681,7 +692,9 @@ export function calculateConsanguinity(chain) {
       degree: 3,
       dnaPercent: 25,
       type: 'collateral',
-      badge: '🧬 ~25% DNA · 3. stupeň (strýc / teta)'
+      badge: '🧬 ~25% DNA · 3. stupeň (strýc / teta)',
+      code: 'dna.uncle',
+      params: { dna: 25, degree: 3 }
     };
   }
 
@@ -691,7 +704,9 @@ export function calculateConsanguinity(chain) {
       degree: 3,
       dnaPercent: 25,
       type: 'collateral',
-      badge: '🧬 ~25% DNA · 3. stupeň (synovec / neteř)'
+      badge: '🧬 ~25% DNA · 3. stupeň (synovec / neteř)',
+      code: 'dna.nephew',
+      params: { dna: 25, degree: 3 }
     };
   }
 
@@ -706,7 +721,9 @@ export function calculateConsanguinity(chain) {
       degree: 4,
       dnaPercent: 12.5,
       type: 'collateral',
-      badge: '🧬 ~12.5% DNA · 4. stupeň (bratranec / sestřenice)'
+      badge: '🧬 ~12.5% DNA · 4. stupeň (bratranec / sestřenice)',
+      code: 'dna.cousin',
+      params: { dna: 12.5, degree: 4 }
     };
   }
 
@@ -721,7 +738,9 @@ export function calculateConsanguinity(chain) {
       degree: 4,
       dnaPercent: 12.5,
       type: 'collateral',
-      badge: '🧬 ~12.5% DNA · 4. stupeň (prastrýc / prateta)'
+      badge: '🧬 ~12.5% DNA · 4. stupeň (prastrýc / prateta)',
+      code: 'dna.granduncle',
+      params: { dna: 12.5, degree: 4 }
     };
   }
 
@@ -736,7 +755,9 @@ export function calculateConsanguinity(chain) {
       degree: 4,
       dnaPercent: 12.5,
       type: 'collateral',
-      badge: '🧬 ~12.5% DNA · 4. stupeň (prasynovec / praneteř)'
+      badge: '🧬 ~12.5% DNA · 4. stupeň (prasynovec / praneteř)',
+      code: 'dna.grandnephew',
+      params: { dna: 12.5, degree: 4 }
     };
   }
 
@@ -751,7 +772,9 @@ export function calculateConsanguinity(chain) {
     degree: births,
     dnaPercent: approxDna,
     type: 'collateral',
-    badge: `🧬 ~${approxDna}% DNA · ${births}. stupeň`
+    badge: `🧬 ~${approxDna}% DNA · ${births}. stupeň`,
+      code: 'dna.general',
+      params: { dna: approxDna, degree: births }
   };
 }
 
@@ -765,7 +788,8 @@ export function calculateInheritanceClass(chain) {
       class: 0,
       title: 'Zůstavitel (EGO)',
       description: 'Výchozí osoba, jejíž pozůstalost je předmětem dědického práva.',
-      badge: '🏛️ Zůstavitel'
+      badge: '🏛️ Zůstavitel',
+      code: 'inh.self'
     };
   }
 
@@ -781,7 +805,8 @@ export function calculateInheritanceClass(chain) {
       class: 1,
       title: '1. dědická třída (§ 1635 NOZ)',
       description: 'Zůstavitelovy děti a jejich potomci dědí rovným dílem (spolu s manželem).',
-      badge: '🏛️ 1. dědická třída'
+      badge: '🏛️ 1. dědická třída',
+      code: 'inh.c1'
     };
   }
 
@@ -791,7 +816,8 @@ export function calculateInheritanceClass(chain) {
       class: 1,
       title: '1. a 2. dědická třída (§ 1635 & § 1636 NOZ)',
       description: 'Manžel dědí v 1. třídě společně s dětmi, nedědí-li děti, dědí ve 2. třídě nejméně polovinu pozůstalosti.',
-      badge: '🏛️ 1. / 2. dědická třída'
+      badge: '🏛️ 1. / 2. dědická třída',
+      code: 'inh.c12'
     };
   }
 
@@ -802,7 +828,8 @@ export function calculateInheritanceClass(chain) {
       class: 2,
       title: '2. dědická třída (§ 1636 NOZ)',
       description: 'Rodiče zůstavitele dědí ve 2. třídě rovným dílem (spolu s manželem a spolužijícími osobami).',
-      badge: '🏛️ 2. dědická třída'
+      badge: '🏛️ 2. dědická třída',
+      code: 'inh.c2'
     };
   }
 
@@ -815,7 +842,8 @@ export function calculateInheritanceClass(chain) {
       class: 3,
       title: '3. dědická třída (§ 1637 NOZ)',
       description: 'Sourozenci zůstavitele (plnorodí i polorodí; a nedědí-li některý z nich, jeho děti – synovci a neteře).',
-      badge: '🏛️ 3. dědická třída'
+      badge: '🏛️ 3. dědická třída',
+      code: 'inh.c3'
     };
   }
 
@@ -826,7 +854,8 @@ export function calculateInheritanceClass(chain) {
       class: 4,
       title: '4. dědická třída (§ 1638 NOZ)',
       description: 'Prarodiče zůstavitele (z otcovy i matčiny strany rovným dílem).',
-      badge: '🏛️ 4. dědická třída'
+      badge: '🏛️ 4. dědická třída',
+      code: 'inh.c4'
     };
   }
 
@@ -837,7 +866,8 @@ export function calculateInheritanceClass(chain) {
       class: 5,
       title: '5. dědická třída (§ 1639 NOZ)',
       description: 'Prarodiče rodičů zůstavitele (praprarodiče – celkem až 8 osob).',
-      badge: '🏛️ 5. dědická třída'
+      badge: '🏛️ 5. dědická třída',
+      code: 'inh.c5'
     };
   }
 
@@ -848,7 +878,8 @@ export function calculateInheritanceClass(chain) {
       class: 6,
       title: '6. dědická třída (§ 1640 NOZ)',
       description: 'Děti dětí sourozenců zůstavitele (prasynovci a praneteře).',
-      badge: '🏛️ 6. dědická třída'
+      badge: '🏛️ 6. dědická třída',
+      code: 'inh.c6grandnephew'
     };
   }
   if (len === 2 && (norm[0] === 'f' || norm[0] === 'm') && (norm[1] === 'b' || norm[1] === 'z')) {
@@ -857,7 +888,8 @@ export function calculateInheritanceClass(chain) {
       class: 6,
       title: '6. dědická třída (§ 1640 NOZ)',
       description: 'Děti prarodičů zůstavitele (strýcové a tety).',
-      badge: '🏛️ 6. dědická třída'
+      badge: '🏛️ 6. dědická třída',
+      code: 'inh.c6uncle'
     };
   }
 
@@ -866,7 +898,8 @@ export function calculateInheritanceClass(chain) {
     class: null,
     title: 'Mimo zákonné dědické třídy',
     description: 'Vzdálenější příbuzní (např. bratranci) nebo nepokrevní osoby ze zákona nedědí, ledaže by byli uvedeni v závěti.',
-    badge: '🏛️ Mimo dědické třídy'
+    badge: '🏛️ Mimo dědické třídy',
+      code: 'inh.none'
   };
 }
 
@@ -879,7 +912,8 @@ export function calculateMarriageImpediment(chain) {
       hasImpediment: false,
       allowed: false,
       reason: 'Sama se sebou nelze uzavřít manželství',
-      badge: '—'
+      badge: '—',
+      code: 'imp.self'
     };
   }
 
@@ -892,7 +926,8 @@ export function calculateMarriageImpediment(chain) {
       hasImpediment: true,
       allowed: false,
       reason: 'Překážka trvajícího manželství / bigamie (§ 672 NOZ)',
-      badge: '⛔ Trvající manželství (§ 672 NOZ)'
+      badge: '⛔ Trvající manželství (§ 672 NOZ)',
+      code: 'imp.marriage'
     };
   }
 
@@ -904,7 +939,8 @@ export function calculateMarriageImpediment(chain) {
       hasImpediment: true,
       allowed: false,
       reason: 'Zákonný zákaz sňatku mezi předky a potomky (§ 675 NOZ)',
-      badge: '⛔ Zákaz sňatku (přímá linie, § 675 NOZ)'
+      badge: '⛔ Zákaz sňatku (přímá linie, § 675 NOZ)',
+      code: 'imp.direct'
     };
   }
 
@@ -914,7 +950,8 @@ export function calculateMarriageImpediment(chain) {
       hasImpediment: true,
       allowed: false,
       reason: 'Zákonný zákaz sňatku mezi sourozenci (§ 675 NOZ)',
-      badge: '⛔ Zákaz sňatku (sourozenci, § 675 NOZ)'
+      badge: '⛔ Zákaz sňatku (sourozenci, § 675 NOZ)',
+      code: 'imp.sibling'
     };
   }
 
@@ -924,7 +961,8 @@ export function calculateMarriageImpediment(chain) {
       hasImpediment: true,
       allowed: false,
       reason: 'Zákonný zákaz sňatku mezi polorodými sourozenci (§ 675 NOZ)',
-      badge: '⛔ Zákaz sňatku (polorodí sourozenci, § 675 NOZ)'
+      badge: '⛔ Zákaz sňatku (polorodí sourozenci, § 675 NOZ)',
+      code: 'imp.halfSibling'
     };
   }
 
@@ -932,7 +970,8 @@ export function calculateMarriageImpediment(chain) {
     hasImpediment: false,
     allowed: true,
     reason: 'Podle českého práva (§ 675 NOZ) nevzniká zákonná překážka sňatku (příbuzenství v pobočné linii od 3. stupně je přípustné).',
-    badge: '🟢 Sňatek právně možný (§ 675 NOZ)'
+    badge: '🟢 Sňatek právně možný (§ 675 NOZ)',
+      code: 'imp.allowed'
   };
 }
 

@@ -1,4 +1,5 @@
 import { dictionaries } from '../js/i18n/index.js';
+import { calculateConsanguinity, calculateInheritanceClass, calculateMarriageImpediment } from '../js/engine/kinship-engine.js';
 
 let passed = 0;
 let failed = 0;
@@ -78,6 +79,35 @@ const missingApp = [
 ];
 assertTrue(appKeys.length > 50, `js/app.js používá ${appKeys.length} klíčů přes this.tr()`);
 assertTrue(missingApp.length === 0, `Každý klíč z js/app.js existuje v ui/cs.js (chybí: ${missingApp.slice(0, 5).join(' ')})`);
+
+// Engine: strojově čitelné code/params a shoda cs překladu s původními českými texty (ochrana proti driftu)
+console.log('\nengine code/params:');
+const eng = (chain) => ({ c: calculateConsanguinity(chain), i: calculateInheritanceClass(chain), m: calculateMarriageImpediment(chain) });
+assertTrue(eng(['f', 'b']).c.code === 'dna.uncle' && eng(['f', 'b']).c.params.degree === 3, 'f,b (strýc) -> dna.uncle, degree 3');
+assertTrue(eng(['f', 'f', 'b', 's', 's']).c.code === 'dna.general' && eng(['f', 'f', 'b', 's', 's']).c.params.degree === 6, 'f,f,b,s,s (druhý bratranec) -> dna.general, degree 6');
+assertTrue(eng(['s', 'w', 'f']).c.code === 'dna.affinity', 's,w,f (svat) -> dna.affinity');
+assertTrue(eng(['f', 'b']).i.code === 'inh.c6uncle' && eng(['f', 'b']).m.code === 'imp.allowed', 'f,b -> inh.c6uncle, imp.allowed');
+const engTokens = ['f', 'm', 'b', 'z', 's', 'd', 'h', 'w'];
+const engChains = [[]];
+for (let len = 1; len <= 4; len++) {
+  for (const c of engChains.filter(x => x.length === len - 1)) for (const tk of engTokens) engChains.push([...c, tk]);
+}
+engChains.push(['step_f', 'b'], ['god_f'], ['f', 'step_m', 's']);
+let engDrift = 0, engEmpty = 0, engNoCode = 0;
+for (const ch of engChains) {
+  const { c, i, m } = eng(ch);
+  for (const [obj, fields] of [[c, [['badge', 'badge']]], [i, [['badge', 'badge'], ['title', 'title'], ['desc', 'description']]], [m, [['badge', 'badge'], ['reason', 'reason']]]]) {
+    if (!obj.code) { engNoCode++; continue; }
+    for (const [uiField, legacyField] of fields) {
+      const key = `engine.${obj.code}.${uiField}`;
+      if (uiCs[key] === undefined || t('cs', key, obj.params) !== obj[legacyField]) engDrift++;
+      if (!(key in uiDictionaries.sk) || !(key in uiDictionaries.en) || !t('sk', key, obj.params).trim() || !t('en', key, obj.params).trim()) engEmpty++;
+    }
+  }
+}
+assertTrue(engNoCode === 0, `Každý výsledek enginu má code (${engChains.length} řetězců)`);
+assertTrue(engDrift === 0, `t('cs') reprodukuje původní české texty enginu přesně (odchylky: ${engDrift})`);
+assertTrue(engEmpty === 0, `sk/en překlady engine.* jsou neprázdné (chyby: ${engEmpty})`);
 
 console.log(`\n=== VÝSLEDEK: ${passed} úspěšných, ${failed} neúspěšných ===`);
 if (failed > 0) process.exit(1);

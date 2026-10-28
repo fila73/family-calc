@@ -8,15 +8,16 @@ import { TOKENS } from './kinship-engine.js';
 /**
  * Odstraní lomítka z příjmení v GEDCOMu (např. "Jan /Novák/" -> "Jan Novák")
  */
-export function cleanGedcomName(nameStr) {
-  if (!nameStr) return 'Neznámé jméno';
+export function cleanGedcomName(nameStr, fallback = 'Neznámé jméno') {
+  if (!nameStr) return fallback;
   return nameStr.replace(/\//g, '').replace(/\s+/g, ' ').trim();
 }
 
 /**
  * Parsuje GEDCOM text na datový model
  */
-export function parseGedcom(gedcomText) {
+export function parseGedcom(gedcomText, options = {}) {
+  const unnamed = options.unnamed || 'Neznámé jméno';
   const lines = gedcomText.split(/\r?\n/);
   const individuals = new Map();
   const families = new Map();
@@ -78,7 +79,7 @@ export function parseGedcom(gedcomText) {
       if (level === 1) {
         currentSubTag = tag;
         if (tag === 'NAME') {
-          currentRecord.name = cleanGedcomName(value);
+          currentRecord.name = cleanGedcomName(value, unnamed);
         } else if (tag === 'SEX') {
           currentRecord.sex = value.toUpperCase().startsWith('M') ? 'M' :
                               value.toUpperCase().startsWith('F') ? 'F' : 'U';
@@ -136,7 +137,7 @@ export function parseGedcom(gedcomText) {
   return {
     individuals,
     families,
-    getIndividualList() {
+    getIndividualList(labels = {}) {
       return Array.from(individuals.values()).map((p) => {
         let years = '';
         if (p.birthYear || p.deathYear) {
@@ -144,9 +145,9 @@ export function parseGedcom(gedcomText) {
         }
         return {
           id: p.id,
-          name: p.name || 'Bezejmenná osoba',
+          name: p.name || labels.unnamed || 'Bezejmenná osoba',
           sex: p.sex,
-          label: `${p.name || 'Osoba'}${years} [${p.sex === 'M' ? '♂' : p.sex === 'F' ? '♀' : '?'}]`
+          label: `${p.name || labels.unnamed || 'Osoba'}${years} [${p.sex === 'M' ? '♂' : p.sex === 'F' ? '♀' : '?'}]`
         };
       }).sort((a, b) => a.name.localeCompare(b.name, 'cs'));
     },

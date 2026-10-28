@@ -1070,7 +1070,7 @@ class FamilyCalcApp {
           <span class="lang-flag">${lang.flag}</span>
           <div class="lang-info">
             <span class="lang-local">${lang.localName}</span>
-            <span class="lang-sub">${lang.czechName} · ${lang.englishName} (${lang.code.toUpperCase()})</span>
+            <span class="lang-sub">${this.langSubName(lang)} (${lang.code.toUpperCase()})</span>
           </div>
           ${lang.code === this.currentLang ? `
             <span class="lang-check">
@@ -1109,6 +1109,23 @@ class FamilyCalcApp {
   /** Translate a UI string in the current language. */
   tr(key, vars) { return uiT(this.currentLang, key, vars); }
   /** Plural-aware UI translation. */
+  /** Language picker subtitle: Czech UI shows Czech + English name, others the English name (no sk names in registry). */
+  langSubName(lang) {
+    if (this.currentLang === 'cs') return `${lang.czechName} · ${lang.englishName}`;
+    return lang.englishName;
+  }
+
+  /** Render a kinship-engine result field (badge/desc/reason) in the UI language; falls back to the legacy Czech field. */
+  engField(obj, field) {
+    if (!obj) return '';
+    if (obj.code) {
+      const key = `engine.${obj.code}.${field}`;
+      const out = this.tr(key, obj.params);
+      if (out !== key) return out;
+    }
+    return obj[field === 'desc' ? 'description' : field];
+  }
+
   trp(key, n, vars) { return uiTp(this.currentLang, key, n, vars); }
 
   updateLanguage() {
@@ -1500,24 +1517,24 @@ class FamilyCalcApp {
       this.metaBadges.appendChild(bLine);
     }
 
-    if (displayedResolved.consanguinity && displayedResolved.consanguinity.badge) {
+    if (displayedResolved.consanguinity && this.engField(displayedResolved.consanguinity, 'badge')) {
       const bDna = document.createElement('span');
       bDna.className = 'meta-badge badge-consanguinity';
-      bDna.textContent = displayedResolved.consanguinity.badge;
+      bDna.textContent = this.engField(displayedResolved.consanguinity, 'badge');
       this.metaBadges.appendChild(bDna);
     }
 
-    if (displayedResolved.inheritance && displayedResolved.inheritance.badge) {
+    if (displayedResolved.inheritance && this.engField(displayedResolved.inheritance, 'badge')) {
       const bInh = document.createElement('span');
       bInh.className = 'meta-badge badge-inheritance';
-      bInh.textContent = displayedResolved.inheritance.badge;
+      bInh.textContent = this.engField(displayedResolved.inheritance, 'badge');
       this.metaBadges.appendChild(bInh);
     }
 
-    if (displayedResolved.marriageImpediment && displayedResolved.marriageImpediment.badge) {
+    if (displayedResolved.marriageImpediment && this.engField(displayedResolved.marriageImpediment, 'badge')) {
       const bImp = document.createElement('span');
       bImp.className = `meta-badge ${displayedResolved.marriageImpediment.allowed ? 'badge-impediment-allowed' : 'badge-impediment-blocked'}`;
-      bImp.textContent = displayedResolved.marriageImpediment.badge;
+      bImp.textContent = this.engField(displayedResolved.marriageImpediment, 'badge');
       this.metaBadges.appendChild(bImp);
     }
 
@@ -1738,7 +1755,7 @@ class FamilyCalcApp {
       this.tr('share.relation', { path: pathText }),
       this.tr('share.result', { name: resolved.name }) + (resolved.archaic ? this.tr('share.archaic', { name: resolved.archaic }) : ''),
       this.tr('share.desc', { desc: resolved.description || '—' }),
-      resolved.consanguinity && resolved.consanguinity.badge ? `🧬 ${resolved.consanguinity.badge}` : null,
+      resolved.consanguinity && this.engField(resolved.consanguinity, 'badge') ? `🧬 ${this.engField(resolved.consanguinity, 'badge')}` : null,
       '━━━━━━━━━━━━━━━━━━━',
       this.tr('share.footer')
     ].filter(Boolean).join('\n');
@@ -2287,15 +2304,15 @@ class FamilyCalcApp {
 
     // 5. Badges
     const badges = [];
-    if (resolved.consanguinity && resolved.consanguinity.badge) {
-      badges.push({ text: `🧬 ${resolved.consanguinity.badge}`, color: '#a78bfa', bg: 'rgba(167, 139, 250, 0.15)' });
+    if (resolved.consanguinity && this.engField(resolved.consanguinity, 'badge')) {
+      badges.push({ text: `🧬 ${this.engField(resolved.consanguinity, 'badge')}`, color: '#a78bfa', bg: 'rgba(167, 139, 250, 0.15)' });
     }
-    if (resolved.inheritance && resolved.inheritance.badge) {
-      badges.push({ text: `⚖️ ${resolved.inheritance.badge}`, color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.15)' });
+    if (resolved.inheritance && this.engField(resolved.inheritance, 'badge')) {
+      badges.push({ text: `⚖️ ${this.engField(resolved.inheritance, 'badge')}`, color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.15)' });
     }
-    if (resolved.marriageImpediment && resolved.marriageImpediment.badge) {
+    if (resolved.marriageImpediment && this.engField(resolved.marriageImpediment, 'badge')) {
       badges.push({
-        text: `💍 ${resolved.marriageImpediment.badge}`,
+        text: `💍 ${this.engField(resolved.marriageImpediment, 'badge')}`,
         color: resolved.marriageImpediment.allowed ? '#4ade80' : '#f87171',
         bg: resolved.marriageImpediment.allowed ? 'rgba(74, 222, 128, 0.15)' : 'rgba(248, 113, 113, 0.15)'
       });
@@ -2363,9 +2380,9 @@ class FamilyCalcApp {
 
     let html = `
       <div class="legal-summary-card">
-        <div class="legal-summary-badge ${inhClassNum ? 'highlight' : ''}">${inh.badge}</div>
+        <div class="legal-summary-badge ${inhClassNum ? 'highlight' : ''}">${this.engField(inh, 'badge')}</div>
         <div class="legal-summary-title">${this.tr('legal.inh.currentRelation', { name: resolved.name })}</div>
-        <div class="legal-summary-desc">${inh.description}</div>
+        <div class="legal-summary-desc">${this.engField(inh, 'desc')}</div>
       </div>
       <h3 style="margin: 16px 0 8px; font-size: 15px; color: var(--text-secondary);">${this.tr('legal.inh.heading')}</h3>
       <div class="inheritance-classes-list">
@@ -2405,9 +2422,9 @@ class FamilyCalcApp {
 
     let html = `
       <div class="legal-summary-card ${imp.allowed ? 'allowed' : 'blocked'}">
-        <div class="legal-summary-badge ${imp.allowed ? 'badge-impediment-allowed' : 'badge-impediment-blocked'}">${imp.badge}</div>
+        <div class="legal-summary-badge ${imp.allowed ? 'badge-impediment-allowed' : 'badge-impediment-blocked'}">${this.engField(imp, 'badge')}</div>
         <div class="legal-summary-title">${this.tr('legal.imp.relation', { name: resolved.name })}</div>
-        <div class="legal-summary-desc">${imp.reason}</div>
+        <div class="legal-summary-desc">${this.engField(imp, 'reason')}</div>
       </div>
 
       <div class="law-article-box" style="margin-top: 16px; padding: 14px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; font-size: 13px; line-height: 1.6; color: var(--text-secondary);">
@@ -2771,13 +2788,13 @@ class FamilyCalcApp {
 
   loadGedcomText(text, sourceName) {
     try {
-      const parsed = parseGedcom(text);
+      const parsed = parseGedcom(text, { unnamed: this.tr('gedcom.unnamed') });
       if (parsed.individuals.size === 0) {
         this.gedcomStatusBox.textContent = this.tr('gedcom.noPersons', { name: sourceName });
         return;
       }
       this.activeGedcom = parsed;
-      const list = parsed.getIndividualList();
+      const list = parsed.getIndividualList({ unnamed: this.tr('gedcom.unnamed') });
 
       this.gedcomStatusBox.innerHTML = this.tr('gedcom.loadedHtml', {
         name: escapeHtml(sourceName),
@@ -2893,9 +2910,9 @@ class FamilyCalcApp {
       <div style="font-size: 12px; color: #a78bfa; font-weight: 600; margin-bottom: 4px;">${this.tr('gedcom.pathHeading', { steps: this.trp('steps', pathResult.chain.length) })}</div>
       <div class="gedcom-path-flow">${pathHtmlParts.join('')}</div>
       <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
-        ${resolved.consanguinity && resolved.consanguinity.badge ? `<span class="meta-badge badge-consanguinity">${resolved.consanguinity.badge}</span>` : ''}
-        ${resolved.inheritance && resolved.inheritance.badge ? `<span class="meta-badge badge-inheritance">${resolved.inheritance.badge}</span>` : ''}
-        ${resolved.marriageImpediment && resolved.marriageImpediment.badge ? `<span class="meta-badge ${resolved.marriageImpediment.allowed ? 'badge-impediment-allowed' : 'badge-impediment-blocked'}">${resolved.marriageImpediment.badge}</span>` : ''}
+        ${resolved.consanguinity && this.engField(resolved.consanguinity, 'badge') ? `<span class="meta-badge badge-consanguinity">${this.engField(resolved.consanguinity, 'badge')}</span>` : ''}
+        ${resolved.inheritance && this.engField(resolved.inheritance, 'badge') ? `<span class="meta-badge badge-inheritance">${this.engField(resolved.inheritance, 'badge')}</span>` : ''}
+        ${resolved.marriageImpediment && this.engField(resolved.marriageImpediment, 'badge') ? `<span class="meta-badge ${resolved.marriageImpediment.allowed ? 'badge-impediment-allowed' : 'badge-impediment-blocked'}">${this.engField(resolved.marriageImpediment, 'badge')}</span>` : ''}
       </div>
     `;
     this.transferGedcomBtn.style.display = 'block';
