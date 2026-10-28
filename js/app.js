@@ -37,6 +37,7 @@ class FamilyCalcApp {
     this.initElements();
     this.initEventListeners();
     this.updateLanguageTrigger();
+    applyUiTranslations(this.currentLang);
     this.updateLanguage();
     this.updateSoundUI();
     this.updatePreferModeUI();
@@ -1098,6 +1099,9 @@ class FamilyCalcApp {
     localStorage.setItem('lang_code', code);
     this.saveRecentLang(code);
     this.updateLanguageTrigger();
+    // Static [data-i18n] text only on language change: updateLanguage() runs on every render
+    // and would reset elements whose text app.js changes at runtime (GEDCOM/voice status).
+    applyUiTranslations(this.currentLang);
     this.updateLanguage();
     this.render();
     if (this.historyList) this.renderHistory();
@@ -1108,7 +1112,6 @@ class FamilyCalcApp {
 
   /** Translate a UI string in the current language. */
   tr(key, vars) { return uiT(this.currentLang, key, vars); }
-  /** Plural-aware UI translation. */
   /** Language picker subtitle: Czech UI shows Czech + English name, others the English name (no sk names in registry). */
   langSubName(lang) {
     if (this.currentLang === 'cs') return `${lang.czechName} · ${lang.englishName}`;
@@ -1126,10 +1129,10 @@ class FamilyCalcApp {
     return obj[field === 'desc' ? 'description' : field];
   }
 
+  /** Plural-aware UI translation. */
   trp(key, n, vars) { return uiTp(this.currentLang, key, n, vars); }
 
   updateLanguage() {
-    applyUiTranslations(this.currentLang);
     const dict = getDictionary(this.currentLang);
     this.appTitle.textContent = dict.labels.appTitle;
     this.appSubtitle.textContent = dict.labels.subtitle;
@@ -2278,7 +2281,7 @@ class FamilyCalcApp {
       : this.tr('card.self');
     ctx.fillStyle = '#a1a1aa';
     ctx.font = '500 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillText(`Vztah: ${pathText}`, 44, 126);
+    ctx.fillText(this.tr('card.relation', { path: pathText }), 44, 126);
 
     // 4. Main Result
     ctx.fillStyle = '#ffffff';

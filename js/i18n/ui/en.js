@@ -318,6 +318,7 @@ export const ui = {
   'card.header': '👨‍👩‍👧‍👦 FAMILY CALCULATOR',
   'card.subHeader': 'TERMS OF KINSHIP · FAMILY RELATIONSHIP CALCULATION',
   'card.self': 'Me (starting point)',
+  'card.relation': 'Relationship: {path}',
   'card.archaic': '📜 Archaic: {name}',
   'card.footer': 'Calculated by the Family Calculator per the Czech Civil Code (Act No. 89/2012 Coll.)',
   'card.saved': '🖼️ Card downloaded as PNG!',

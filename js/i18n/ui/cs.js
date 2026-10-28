@@ -318,6 +318,7 @@ export const ui = {
   'card.header': '👨‍👩‍👧‍👦 RODINNÁ KALKULAČKA',
   'card.subHeader': 'TERMS OF KINSHIP · VÝPOČET RODINNÝCH VZTAHŮ',
   'card.self': 'Já (výchozí bod)',
+  'card.relation': 'Vztah: {path}',
   'card.archaic': '📜 Staročesky: {name}',
   'card.footer': 'Vypočteno rodinnou kalkulačkou dle NOZ ČR (zákon č. 89/2012 Sb.)',
   'card.saved': '🖼️ Kartička stažena jako PNG!',
