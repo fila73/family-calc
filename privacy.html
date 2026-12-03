@@ -81,7 +81,7 @@
     <span class="badge">100% BEZ REKLAM & SLEDOVÁNÍ</span>
     <h1>Zásady ochrany osobních údajů</h1>
     <p><strong>Aplikace:</strong> Rodinná kalkulačka (Family Kinship Calculator / Terms of Kinship)<br>
-       <strong>Platnost od:</strong> 11. října 2026</p>
+       <strong>Platnost od:</strong> 3. prosince 2026</p>
 
     <h2>1. Základní princip: Zero Data Collection</h2>
     <p>Naší nejvyšší prioritou je naprosté soukromí uživatele. Aplikace funguje jako plně samostatný offline nástroj bez jakéhokoliv sledování, reklam či telemetrie.</p>
@@ -90,6 +90,7 @@
       <li>Nesbíráme identifikační údaje zařízení, polohu, kontakty ani historii prohlížení.</li>
       <li>Aplikace neobsahuje žádné reklamní systémy (např. Google AdMob, Unity Ads, Facebook Audience Network).</li>
       <li>Aplikace neobsahuje žádné analytické ani sledovací skripty třetích stran (např. Google Analytics, Firebase, Crashlytics, Adjust).</li>
+      <li>Písma i všechny ostatní soubory jsou součástí aplikace. Aplikace se při běhu nepřipojuje k serverům třetích stran (např. Google Fonts). Jedinou výjimkou je volitelné hlasové zadávání, viz bod 4.</li>
     </ul>
 
     <h2>2. Lokální zpracování rodokmenů (GEDCOM)</h2>
@@ -108,13 +109,13 @@
       <li>Předvolba zapnutí/vypnutí zvuku kláves.</li>
       <li>Poslední lokální historie kalkulací pro rychlé znovunačtení.</li>
     </ul>
-    <p>Tato data nikdy neopouštějí vaše zařízení a lze je kdykoliv smazat vyčištěním mezipaměti nebo odinstalováním aplikace.</p>
+    <p>Tato data aplikace nikam neodesílá a Android aplikace je ani nezálohuje do cloudu (automatické zálohy jsou vypnuté). Lze je kdykoliv smazat vyčištěním dat aplikace nebo jejím odinstalováním.</p>
 
     <h2>4. Systémová oprávnění zařízení</h2>
     <p>Aplikace vyžaduje naprosté minimum systémových oprávnění:</p>
     <ul>
       <li><strong>Přístup k souborům</strong>: Pouze pokud uživatel explicitně klikne na „Nahrát .ged soubor“ nebo „Uložit PNG vizitku“.</li>
-      <li><strong>Mikrofon</strong>: Pouze a výhradně při aktivním stisku tlačítka hlasového diktování (Web Speech API).</li>
+      <li><strong>Mikrofon</strong>: Pouze a výhradně při aktivním stisku tlačítka hlasového diktování (Web Speech API). Rozpoznání řeči zajišťuje váš prohlížeč nebo systém, nikoli tato aplikace; například prohlížeč Google Chrome k tomu nahrávku odesílá na servery Googlu. Pokud si to nepřejete, hlasové zadávání nepoužívejte – všechny ostatní funkce fungují bez něj.</li>
       <li><strong>Haptika</strong>: Pro jemnou vibraci při stisku kalkulačkových kláves.</li>
       <li>Aplikace <strong>nevyžaduje</strong> přístup k poloze, kontaktům, kameře, SMS ani hovorům.</li>
     </ul>
@@ -124,6 +125,13 @@
 
     <h2>6. Kontakt</h2>
     <p>Máte-li jakékoliv dotazy ohledně těchto zásad, můžete nás kontaktovat prostřednictvím repozitáře projektu nebo e-mailem vývojáře.</p>
+
+    <h2 lang="en">Summary in English</h2>
+    <div lang="en">
+      <p>The app collects <strong>no personal data</strong>: no ads, analytics, tracking or crash reporting. All calculations and imported GEDCOM family trees are processed only on your device and are never uploaded. Fonts and all other files ship with the app, so it makes no requests to third-party servers.</p>
+      <p>Local storage keeps only your preferences (language, default gender, key sounds) and recent calculation history. The Android app does not back this data up to the cloud. You can delete it by clearing the app data or uninstalling the app.</p>
+      <p>The microphone is used only while you press the voice input button. Speech recognition is performed by your browser or system, not by this app; Google Chrome, for example, sends the recording to Google servers. Everything else works without voice input.</p>
+    </div>
 
     <a href="./index.html" class="back-btn">← Zpět do kalkulačky</a>
   </div>
