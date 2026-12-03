@@ -80,6 +80,32 @@ const missingApp = [
 assertTrue(appKeys.length > 50, `js/app.js používá ${appKeys.length} klíčů přes this.tr()`);
 assertTrue(missingApp.length === 0, `Každý klíč z js/app.js existuje v ui/cs.js (chybí: ${missingApp.slice(0, 5).join(' ')})`);
 
+// Dynamicky skládané rodiny klíčů (this.tr(`legal.inh.${num}.title`) apod.) – literální regex je nevidí
+console.log('\ndynamické rodiny klíčů:');
+const dynamicFamilies = [
+  { name: 'legal.inh.{1..6}.{title,who,share}', keys: [1, 2, 3, 4, 5, 6].flatMap(n => ['title', 'who', 'share'].map(f => `legal.inh.${n}.${f}`)) }
+];
+for (const fam of dynamicFamilies) {
+  for (const lang of ['cs', 'sk', 'en']) {
+    const miss = fam.keys.filter(k => !(typeof uiDictionaries[lang][k] === 'string' && uiDictionaries[lang][k].trim()));
+    assertTrue(miss.length === 0, `${lang}: rodina ${fam.name} je kompletní (chybí: ${miss.slice(0, 5).join(' ')})`);
+  }
+}
+assertTrue(/tr\(`legal\.inh\.\$\{\w+\}\.title`\)/.test(appSrc), 'app.js skládá legal.inh.${num}.* dynamicky (rodina je v kódu používána)');
+
+// Mrtvé klíče: každý UI klíč je použit (data-i18n v index.html, string literál v app.js, plurál přes trp,
+// engine.* z enginu) nebo patří do známé dynamické rodiny
+const dynamicKeySet = new Set(dynamicFamilies.flatMap(f => f.keys));
+const appLiterals = new Set([...appSrc.matchAll(/['"`]([A-Za-z][\w.]*\.[\w.]+)['"`]/g)].map(m => m[1]));
+const isUsed = (k) => {
+  if (used.has(k) || appLiterals.has(k) || dynamicKeySet.has(k)) return true;
+  if (k.startsWith('engine.')) return true; // pokrývá test engine code/params níže
+  const m = k.match(/^(.*)\.(one|few|many)$/);
+  return !!m && (appPluralKeys.includes(m[1]) || appLiterals.has(m[1]) || used.has(m[1]));
+};
+const deadKeys = uiKeys.filter(k => !isUsed(k));
+assertTrue(deadKeys.length === 0, `Žádné mrtvé UI klíče (nepoužité: ${deadKeys.length}: ${deadKeys.slice(0, 12).join(' ')})`);
+
 // Engine: strojově čitelné code/params a shoda cs překladu s původními českými texty (ochrana proti driftu)
 console.log('\nengine code/params:');
 const eng = (chain) => ({ c: calculateConsanguinity(chain), i: calculateInheritanceClass(chain), m: calculateMarriageImpediment(chain) });

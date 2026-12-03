@@ -13,12 +13,23 @@ import { applyUiTranslations, t as uiT, tp as uiTp } from './i18n/ui/index.js';
 const AGE_SIBLING_LANGS = new Set(['zh', 'ja', 'ko', 'vi', 'hu', 'tr', 'hi', 'id']);
 
 class FamilyCalcApp {
+  /** First-run language from the browser: sk -> sk, cs -> cs, anything else -> en. Not persisted until the user picks one. */
+  static detectLanguage() {
+    const langs = (typeof navigator !== 'undefined' && (navigator.languages?.length ? navigator.languages : [navigator.language])) || [];
+    for (const l of langs) {
+      const prefix = String(l || '').toLowerCase().split('-')[0];
+      if (prefix === 'cs' || prefix === 'sk') return prefix;
+      if (prefix === 'en') return 'en';
+    }
+    return langs.length ? 'en' : 'cs';
+  }
+
   constructor() {
     this.chain = [];
     this.egoGender = localStorage.getItem('ego_gender') || 'm';
     if (this.egoGender === 'w') this.egoGender = 'f';
     const savedLang = localStorage.getItem('lang_code');
-    this.currentLang = isLanguageEnabled(savedLang) ? savedLang : 'cs';
+    this.currentLang = isLanguageEnabled(savedLang) ? savedLang : FamilyCalcApp.detectLanguage();
     this.isMutualView = false;
     this.modifier = null; // null | 'step' | 'god'
     this.preferMode = localStorage.getItem('family_calc_prefer_mode') || 'own'; // 'own' | 'step'
@@ -33,11 +44,15 @@ class FamilyCalcApp {
     this.activeGedcom = null;
     this.gedcomKinshipResult = null;
     this.gedcomPathMeta = null;
+    this.gedcomStatus = { type: 'default' };
+    this.voiceStatus = { key: 'voiceModal.status' };
+    this.voiceTranscript = null;
 
     this.initElements();
     this.initEventListeners();
     this.updateLanguageTrigger();
     applyUiTranslations(this.currentLang);
+    this.renderDynamicStatuses();
     this.updateLanguage();
     this.updateSoundUI();
     this.updatePreferModeUI();
@@ -1102,12 +1117,47 @@ class FamilyCalcApp {
     // Static [data-i18n] text only on language change: updateLanguage() runs on every render
     // and would reset elements whose text app.js changes at runtime (GEDCOM/voice status).
     applyUiTranslations(this.currentLang);
+    this.renderDynamicStatuses();
     this.updateLanguage();
     this.render();
     if (this.historyList) this.renderHistory();
+    this.refreshLanguageDependentViews();
     this.closeLanguageModal();
     const meta = getLanguageMeta(code);
     this.showToast(`${meta.flag} ${meta.localName}`);
+  }
+
+  /** Redraw views whose text was generated once (GEDCOM names/result, compare, quiz) so no old-language text stays. */
+  refreshLanguageDependentViews() {
+    if (this.gedcomSource && this.activeGedcom) {
+      // Re-parse: the "unnamed" placeholder is baked into the parsed names at load time.
+      const idA = this.gedcomPersonA.value;
+      const idB = this.gedcomPersonB.value;
+      const resultShown = this.gedcomResultCard.style.display === 'block';
+      const { text, sourceName, isSample } = this.gedcomSource;
+      this.loadGedcomText(text, isSample ? this.tr('gedcom.sampleName') : sourceName, isSample);
+      if (this.activeGedcom.individuals.has(idA)) this.gedcomPersonA.value = idA;
+      if (this.activeGedcom.individuals.has(idB)) this.gedcomPersonB.value = idB;
+      if (resultShown) this.executeGedcomKinship();
+    }
+    if (this.compareModal && this.compareModal.classList.contains('open')) {
+      const a = this.comparePersonA.value;
+      const b = this.comparePersonB.value;
+      const resultShown = this.compareResultCard.style.display === 'block';
+      this.openCompareModal();
+      if ([...this.comparePersonA.options].some((o) => o.value === a)) this.comparePersonA.value = a;
+      if ([...this.comparePersonB.options].some((o) => o.value === b)) this.comparePersonB.value = b;
+      if (resultShown) this.executeCompare();
+    }
+    if (this.quizModal && this.quizModal.classList.contains('open')) this.generateQuizQuestion();
+    if (this.dictModal && this.dictModal.classList.contains('open')) this.openDictionary();
+  }
+
+  /** Re-render runtime-set texts that are not driven by [data-i18n] (status boxes). */
+  renderDynamicStatuses() {
+    this.renderGedcomStatus();
+    this.renderVoiceStatus();
+    this.renderVoiceTranscript();
   }
 
   /** Translate a UI string in the current language. */
@@ -2115,9 +2165,37 @@ class FamilyCalcApp {
   loadHistory() {
     try {
       const saved = JSON.parse(localStorage.getItem('family_calc_history'));
-      if (Array.isArray(saved)) return saved;
+      if (Array.isArray(saved)) return this.sanitizeHistory(saved);
     } catch (e) {}
     return [];
+  }
+
+  /** Keep only well-formed items: chain = non-empty array of known tokens (localStorage can hold anything). */
+  sanitizeHistory(items) {
+    const known = new Set(Object.values(TOKENS));
+    const out = [];
+    for (const it of items) {
+      if (!it || typeof it !== 'object') continue;
+      const chain = it.chain;
+      if (!Array.isArray(chain) || chain.length === 0 || !chain.every((tk) => typeof tk === 'string' && known.has(tk))) continue;
+      out.push({
+        chainKey: chain.join(','),
+        chain: [...chain],
+        resultName: typeof it.resultName === 'string' ? it.resultName : '',
+        time: Number.isFinite(it.time) ? it.time : Date.now()
+      });
+      if (out.length >= 30) break;
+    }
+    return out;
+  }
+
+  /** Relation name of a history item in the current UI language; falls back to the stored text. */
+  historyItemName(h, dict) {
+    try {
+      const name = resolveKinship(h.chain, this.egoGender, dict, this.preferMode).name;
+      if (name) return name;
+    } catch (e) {}
+    return h.resultName;
   }
 
   saveHistoryItem(chain, resultName) {
@@ -2175,12 +2253,13 @@ class FamilyCalcApp {
       const card = document.createElement('div');
       card.className = 'history-item';
 
-      const pathText = this.formatKeyPath(h.chainKey, dict);
+      const pathText = escapeHtml(this.formatKeyPath(h.chainKey, dict));
+      const resultName = this.historyItemName(h, dict);
       const timeStr = new Date(h.time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
       card.innerHTML = `
         <div class="history-item-top">
-          <span class="history-item-result">${escapeHtml(h.resultName)}</span>
+          <span class="history-item-result">${escapeHtml(resultName)}</span>
           <span class="history-item-time">${timeStr}</span>
         </div>
         <div class="history-item-chain">${this.tr('history.chain', { path: pathText })}</div>
@@ -2192,7 +2271,7 @@ class FamilyCalcApp {
         this.isMutualView = false;
         this.render();
         this.closeHistoryModal();
-        this.showToast(this.tr('history.restored', { name: h.resultName }));
+        this.showToast(this.tr('history.restored', { name: resultName }));
       });
 
       this.historyList.appendChild(card);
@@ -2448,6 +2527,22 @@ class FamilyCalcApp {
   }
 
   // === Voice Recognition (Web Speech API) ===
+  /** Voice status is kept as key+vars so it can be re-rendered after a language switch. */
+  setVoiceStatus(key, vars) {
+    this.voiceStatus = { key, vars };
+    this.renderVoiceStatus();
+  }
+
+  renderVoiceStatus() {
+    if (!this.voiceStatusText) return;
+    this.voiceStatusText.textContent = this.tr(this.voiceStatus.key, this.voiceStatus.vars);
+  }
+
+  renderVoiceTranscript() {
+    if (!this.voiceTranscriptBox) return;
+    this.voiceTranscriptBox.textContent = this.voiceTranscript ? `„${this.voiceTranscript}“` : this.tr('voiceModal.example');
+  }
+
   openVoiceModal() {
     this.triggerHaptic();
     this.voiceModal.classList.add('open');
@@ -2462,7 +2557,7 @@ class FamilyCalcApp {
   startVoiceRecognition() {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRecognition) {
-      this.voiceStatusText.textContent = this.tr('voice.unsupported');
+      this.setVoiceStatus('voice.unsupported');
       return;
     }
 
@@ -2476,8 +2571,7 @@ class FamilyCalcApp {
     this.recognition.interimResults = true;
 
     this.voiceMicCircle.classList.add('listening');
-    const listeningText = this.tr('voice.listening');
-    this.voiceStatusText.textContent = listeningText;
+    this.setVoiceStatus('voice.listening');
 
     this.recognition.onresult = (event) => {
       const transcript = Array.from(event.results)
@@ -2485,7 +2579,8 @@ class FamilyCalcApp {
         .join(' ')
         .toLowerCase();
 
-      this.voiceTranscriptBox.textContent = `„${transcript}“`;
+      this.voiceTranscript = transcript;
+      this.renderVoiceTranscript();
 
       if (event.results[0].isFinal) {
         this.processVoiceTranscript(transcript);
@@ -2494,13 +2589,13 @@ class FamilyCalcApp {
 
     this.recognition.onerror = (event) => {
       this.voiceMicCircle.classList.remove('listening');
-      this.voiceStatusText.textContent = this.tr('voice.error', { error: event.error });
+      this.setVoiceStatus('voice.error', { error: event.error });
     };
 
     this.recognition.onend = () => {
       this.voiceMicCircle.classList.remove('listening');
-      if (this.voiceStatusText.textContent === listeningText) {
-        this.voiceStatusText.textContent = this.tr('voice.done');
+      if (this.voiceStatus.key === 'voice.listening') {
+        this.setVoiceStatus('voice.done');
       }
     };
 
@@ -2571,7 +2666,7 @@ class FamilyCalcApp {
       this.showToast(this.tr('voice.added', { n: addedTokens.length }));
       setTimeout(() => this.closeVoiceModal(), 1200);
     } else {
-      this.voiceStatusText.textContent = this.tr('voice.unknown');
+      this.setVoiceStatus('voice.unknown');
     }
   }
 
@@ -2786,24 +2881,38 @@ class FamilyCalcApp {
 1 CHIL @I12@
 0 TRLR
 `;
-    this.loadGedcomText(SAMPLE_GEDCOM, this.tr('gedcom.sampleName'));
+    this.loadGedcomText(SAMPLE_GEDCOM, this.tr('gedcom.sampleName'), true);
   }
 
-  loadGedcomText(text, sourceName) {
+  /** GEDCOM status box is kept as state so it survives a language switch. */
+  setGedcomStatus(status) {
+    this.gedcomStatus = status;
+    this.renderGedcomStatus();
+  }
+
+  renderGedcomStatus() {
+    const box = this.gedcomStatusBox;
+    const st = this.gedcomStatus;
+    if (!box || !st) return;
+    if (st.type === 'noPersons') box.textContent = this.tr('gedcom.noPersons', { name: st.name });
+    else if (st.type === 'error') box.textContent = this.tr('gedcom.readError', { error: st.error });
+    else if (st.type === 'loaded') {
+      box.innerHTML = this.tr('gedcom.loadedHtml', { name: escapeHtml(st.name), persons: st.persons, families: st.families });
+    } else box.textContent = this.tr('gedcomModal.status');
+  }
+
+  loadGedcomText(text, sourceName, isSample = false) {
     try {
       const parsed = parseGedcom(text, { unnamed: this.tr('gedcom.unnamed') });
       if (parsed.individuals.size === 0) {
-        this.gedcomStatusBox.textContent = this.tr('gedcom.noPersons', { name: sourceName });
+        this.setGedcomStatus({ type: 'noPersons', name: sourceName });
         return;
       }
       this.activeGedcom = parsed;
+      this.gedcomSource = { text, sourceName, isSample };
       const list = parsed.getIndividualList({ unnamed: this.tr('gedcom.unnamed') });
 
-      this.gedcomStatusBox.innerHTML = this.tr('gedcom.loadedHtml', {
-        name: escapeHtml(sourceName),
-        persons: parsed.individuals.size,
-        families: parsed.families.size
-      });
+      this.setGedcomStatus({ type: 'loaded', name: sourceName, persons: parsed.individuals.size, families: parsed.families.size });
 
       const fillSelect = (selectEl, defaultId) => {
         selectEl.innerHTML = '';
@@ -2826,7 +2935,7 @@ class FamilyCalcApp {
       this.gedcomResultCard.style.display = 'none';
       this.showToast(this.tr('gedcom.loadedToast', { n: parsed.individuals.size }));
     } catch (err) {
-      this.gedcomStatusBox.textContent = this.tr('gedcom.readError', { error: err.message });
+      this.setGedcomStatus({ type: 'error', error: err.message });
     }
   }
 
