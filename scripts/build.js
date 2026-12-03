@@ -25,7 +25,9 @@ function copyRecursive(src, dest) {
 const itemsToCopy = [
   'index.html',
   'privacy.html',
+  'testovani.html',
   'css',
+  'fonts',
   'js',
   'img',
   'icons',
