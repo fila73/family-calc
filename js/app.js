@@ -3067,6 +3067,20 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('is-mobile-device');
   }
 
+  // iOS Safari v prohlížeči (ne Capacitor, ne PWA na ploše): lišty Safari leží přes obsah
+  // a env(safe-area-inset-bottom) je nepokrývá. Tam vypneme viewport-fit=cover a přidáme
+  // třídu is-ios-browser. Android (aplikace i Chrome) a desktop se toho nedotknou.
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isIOSStandalone = isStandalone || window.navigator.standalone === true;
+  if (isIOS && !isCapacitor && !isIOSStandalone) {
+    document.body.classList.add('is-ios-browser');
+    const viewportMeta = document.querySelector('meta[name="viewport"]');
+    if (viewportMeta) {
+      viewportMeta.setAttribute('content', viewportMeta.getAttribute('content').replace(/,\s*viewport-fit=cover/, ''));
+    }
+  }
+
   window.app = new FamilyCalcApp();
 
   // Register service worker if available

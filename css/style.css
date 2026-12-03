@@ -123,6 +123,15 @@ body.is-mobile-device .app-wrapper {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+/* iOS Safari v prohlížeči (třídu nastavuje js/app.js jen mimo Capacitor a PWA):
+   body i wrapper na stejnou dynamickou výšku a bez centrování, aby se wrapper
+   neposouval pod spodní lištu Safari. */
+body.is-ios-browser {
+  min-height: 100dvh;
+  height: 100dvh;
+  align-items: flex-start;
+}
+
 /* Header Area */
 .app-header {
   padding: 14px 20px 10px;
