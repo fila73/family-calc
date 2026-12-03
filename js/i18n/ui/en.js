@@ -87,6 +87,8 @@ export const ui = {
   'menu.shortcuts.title': 'Keyboard shortcuts (desktop)',
   'menu.shortcuts.desc': 'Control the calculator quickly with a physical keyboard',
   'menu.sectionAbout': 'About & support',
+  'menu.androidTest.title': 'Test the Android app',
+  'menu.androidTest.desc': 'How to join the closed test on Google Play',
   'menu.whatsNew.title': 'What\'s New',
   'menu.whatsNew.desc': 'New features (feat) and fixes (bug) in the current version',
   'menu.donate.title': 'Support development ☕',

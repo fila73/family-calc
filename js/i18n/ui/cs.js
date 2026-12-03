@@ -87,6 +87,8 @@ export const ui = {
   'menu.shortcuts.title': 'Klávesové zkratky (Desktop)',
   'menu.shortcuts.desc': 'Rychlé ovládání kalkulačky pomocí fyzické klávesnice',
   'menu.sectionAbout': 'O aplikaci & Podpora',
+  'menu.androidTest.title': 'Testujte Android aplikaci',
+  'menu.androidTest.desc': 'Jak se zapojit do uzavřeného testu v Google Play',
   'menu.whatsNew.title': 'Novinky (What\'s New)',
   'menu.whatsNew.desc': 'Přehled nových funkcí (feat) a oprav (bug) v aktuální verzi',
   'menu.donate.title': 'Podpořit vývoj ☕',

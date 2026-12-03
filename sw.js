@@ -2,7 +2,7 @@
  * Service Worker pro offline běh rodinné kalkulačky
  */
 
-const CACHE_NAME = 'family-calc-v24';
+const CACHE_NAME = 'family-calc-v25';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -46,14 +46,27 @@ const ASSETS_TO_CACHE = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './img/qr-platba.svg',
-  './img/qr-platba.png'
+  './img/qr-platba.png',
+  './css/fonts.css',
+  './fonts/inter-latin-400-normal.woff2',
+  './fonts/inter-latin-500-normal.woff2',
+  './fonts/inter-latin-600-normal.woff2',
+  './fonts/inter-latin-ext-400-normal.woff2',
+  './fonts/inter-latin-ext-500-normal.woff2',
+  './fonts/inter-latin-ext-600-normal.woff2',
+  './fonts/outfit-latin-400-normal.woff2',
+  './fonts/outfit-latin-500-normal.woff2',
+  './fonts/outfit-latin-600-normal.woff2',
+  './fonts/outfit-latin-700-normal.woff2',
+  './fonts/outfit-latin-ext-400-normal.woff2',
+  './fonts/outfit-latin-ext-500-normal.woff2',
+  './fonts/outfit-latin-ext-600-normal.woff2',
+  './fonts/outfit-latin-ext-700-normal.woff2',
+  './privacy.html',
+  './testovani.html'
 ];
 
-const CACHEABLE_ORIGINS = [
-  self.location.origin,
-  'https://fonts.googleapis.com',
-  'https://fonts.gstatic.com'
-];
+const CACHEABLE_ORIGINS = [self.location.origin];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
@@ -78,7 +91,7 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
-  // Cachujeme jen GET požadavky na vlastní soubory aplikace a písma Google Fonts
+  // Cachujeme jen GET požadavky na vlastní soubory aplikace
   if (e.request.method !== 'GET' || !CACHEABLE_ORIGINS.includes(new URL(e.request.url).origin)) return;
 
   e.respondWith(
