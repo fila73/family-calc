@@ -1,0 +1,14 @@
+# GitHub Pages (Jekyll) publishes only the web app itself.
+# Files without front matter are copied as-is; everything below stays out of the site.
+exclude:
+  - "*.md"
+  - android
+  - build-android
+  - docs
+  - scripts
+  - tests
+  - server.js
+  - package.json
+  - package-lock.json
+  - capacitor.config.json
+  - _config.yml
