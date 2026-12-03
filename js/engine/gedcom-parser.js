@@ -147,7 +147,7 @@ export function parseGedcom(gedcomText, options = {}) {
           id: p.id,
           name: p.name || labels.unnamed || 'Bezejmenná osoba',
           sex: p.sex,
-          label: `${p.name || labels.unnamed || 'Osoba'}${years} [${p.sex === 'M' ? '♂' : p.sex === 'F' ? '♀' : '?'}]`
+          label: `${p.name || labels.unnamed || 'Osoba'}${years} [${p.sex === 'M' ? '♂\uFE0E' : p.sex === 'F' ? '♀\uFE0E' : '?'}]`
         };
       }).sort((a, b) => a.name.localeCompare(b.name, 'cs'));
     },

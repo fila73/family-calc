@@ -136,8 +136,8 @@ export const ui = {
   'settings.lang.label': 'Jazyk rozhraní',
   'settings.gender.label': 'Výchozí pohlaví probanda',
   'settings.gender.desc': 'Pohlaví pro výchozí osobu („Já“) při spuštění',
-  'settings.gender.male': 'Muž ♂',
-  'settings.gender.female': 'Žena ♀',
+  'settings.gender.male': 'Muž ♂\uFE0E',
+  'settings.gender.female': 'Žena ♀\uFE0E',
   'settings.about.section': 'O aplikaci & Novinky',
   'settings.about.name': 'Rodinná kalkulačka vztahů',
   'settings.about.desc': 'Verze 1.1.2 (build 8) • 100% offline nástroj • Bez reklam a sledování',
@@ -219,7 +219,7 @@ export const ui = {
   'shortcuts.backspace': 'Smazat poslední krok',
   'shortcuts.mutual': 'Vzájemný vztah (互查)',
   'shortcuts.modStep': 'Modifikátor Nevlastní (⇧)',
-  'shortcuts.modGod': 'Modifikátor Křestní (✝)',
+  'shortcuts.modGod': 'Modifikátor Křestní (✝\uFE0E)',
   'shortcuts.help': 'Tato nápověda zkratek',
   // -- donateModal --
   'donateModal.title': 'Podpořit vývoj aplikace ☕',
@@ -398,7 +398,7 @@ export const ui = {
   'gedcom.transferred': 'Přeneseno do kalkulačky: {name}',
   // -- engine (consanguinity / inheritance / impediment) --
   'engine.dna.self.badge': '🧬 100% DNA (shodná osoba)',
-  'engine.dna.spiritual.badge': '✝ Kmotrovství (duchovní svazek)',
+  'engine.dna.spiritual.badge': '✝\uFE0E Kmotrovství (duchovní svazek)',
   'engine.dna.halfSibling.badge': '🧬 ~{dna}% DNA · {degree}. stupeň (polorodý sourozenec)',
   'engine.dna.affinity.badge': '💍 Sešvagření (afinitní vztah)',
   'engine.dna.direct.badge': '🧬 ~{dna}% DNA · {degree}. stupeň (přímá linie)',

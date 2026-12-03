@@ -136,8 +136,8 @@ export const ui = {
   'settings.lang.label': 'Interface language',
   'settings.gender.label': 'Default gender of the proband',
   'settings.gender.desc': 'Gender of the starting person (“Me”) at launch',
-  'settings.gender.male': 'Male ♂',
-  'settings.gender.female': 'Female ♀',
+  'settings.gender.male': 'Male ♂\uFE0E',
+  'settings.gender.female': 'Female ♀\uFE0E',
   'settings.about.section': 'About & What\'s New',
   'settings.about.name': 'Family Relations Calculator',
   'settings.about.desc': 'Version 1.1.2 (build 8) • 100% offline tool • No ads, no tracking',
@@ -219,7 +219,7 @@ export const ui = {
   'shortcuts.backspace': 'Delete last step',
   'shortcuts.mutual': 'Mutual relation (互查)',
   'shortcuts.modStep': 'Step modifier (⇧)',
-  'shortcuts.modGod': 'Godparent modifier (✝)',
+  'shortcuts.modGod': 'Godparent modifier (✝\uFE0E)',
   'shortcuts.help': 'This shortcuts help',
   // -- donateModal --
   'donateModal.title': 'Support the app\'s development ☕',
@@ -398,7 +398,7 @@ export const ui = {
   'gedcom.transferred': 'Transferred to the calculator: {name}',
   // -- engine (consanguinity / inheritance / impediment) --
   'engine.dna.self.badge': '🧬 100% DNA (same person)',
-  'engine.dna.spiritual.badge': '✝ Godparenthood (spiritual bond)',
+  'engine.dna.spiritual.badge': '✝\uFE0E Godparenthood (spiritual bond)',
   'engine.dna.halfSibling.badge': '🧬 ~{dna}% DNA · degree {degree} (half-sibling)',
   'engine.dna.affinity.badge': '💍 Relation by marriage (affinity)',
   'engine.dna.direct.badge': '🧬 ~{dna}% DNA · degree {degree} (direct line)',

@@ -630,7 +630,7 @@ export function calculateConsanguinity(chain) {
       degree: null,
       dnaPercent: 0,
       type: 'spiritual',
-      badge: '✝ Kmotrovství (duchovní svazek)',
+      badge: '✝\uFE0E Kmotrovství (duchovní svazek)',
       code: 'dna.spiritual'
     };
   }

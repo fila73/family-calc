@@ -1630,7 +1630,8 @@ class FamilyCalcApp {
       const arrow = document.createElement('span');
       const arrowClass = dir.arrow === '↗' ? 'arrow-up' : dir.arrow === '↘' ? 'arrow-down' : dir.arrow === '↔' ? 'arrow-partner' : 'arrow-level';
       arrow.className = `chain-arrow ${arrowClass}`;
-      arrow.textContent = dir.arrow;
+      // U+FE0E = textová podoba; iOS Safari by jinak ↗ ↘ ↔ kreslil jako barevné emoji
+      arrow.textContent = dir.arrow + '\uFE0E';
       arrow.title = this.tr(dir.arrow === '↗' ? 'chain.arrowUp' : dir.arrow === '↘' ? 'chain.arrowDown' : dir.arrow === '↔' ? 'chain.arrowPartner' : 'chain.arrowLevel');
       this.chainContainer.appendChild(arrow);
 
